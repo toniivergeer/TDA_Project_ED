@@ -1,4 +1,5 @@
 #include "diccionario.h"
+#include <algorithm>
 #include <iostream>
 #include <string>
 #include <list>
@@ -183,6 +184,7 @@ class const_iterator{
  * @brief Busca la clave p en el diccionario.
  * @param p Clave a buscar.
  * @param it_out Iterador que apuntará al elemento con esa clave si se encuentra, o a la posición donde debería estar si no se encuentra.
+ * @pre La clase de la clave p tiene que tener ya implementado el operator>().
  * @return true si la clave se encuentra, false en caso contrario.
  */
 template <class T, class U>
@@ -190,19 +192,29 @@ bool Diccionario<T, U>::Esta_Clave(const T &p, typename Diccionario<T,U>::iterat
     
     for(auto it = datos.begin(); it != datos.end(); ++it){
         
-        if(it->clave == p){
+        if(it->clave == p){ //si encontramos la clave, devolvemos true y el iterador.
             it_out.it = it;
             return true;
+        }
+
+        /*
+        Si encontramos una clave mayor (al estar ordenados), significa que no existe la clave
+        que buscamos. Entonces devolveremos false, pero también el iterador para que la función
+        Insertar() pueda hacer su función ordenando las claves.
+        */
+        if (it->clave > p) { 
+            it_out.it = it;
+            return false;
         }
     }
     it_out.it = datos.end() //si no lo encuentra, apunta a end().
     return false;
 }
+/*
+METODO AUXILIAR. CAE EN DESUSO.
+@brief Comprueba si el diccionario está ordenado (por claves).
+@return true si el diccionario está ordenado, false en caso contrario.
 
-/**
- * @brief Comprueba si el diccionario está ordenado (por claves).
- * @return true si el diccionario está ordenado, false en caso contrario.
- */
 template <class T, class U>
 bool Diccionario<T,U>::Esta_Ordenado() const {
     bool estaOrdenado = true;
@@ -219,6 +231,7 @@ bool Diccionario<T,U>::Esta_Ordenado() const {
     }
     return estaOrdenado;
 }
+*/
 
 /** 
  * @brief Inserta un nuevo registro en el diccionario.
@@ -228,15 +241,15 @@ bool Diccionario<T,U>::Esta_Ordenado() const {
  */
 template <class T, class U>
 void Diccionario<T, U>::Insertar(const T& clave, const list<U> &info){
-    //Buscar la posicion para insertarla en orden.
-    //con un bucle for y un iterador.
-    data<T, U> nuevo;
-    nuevo.clave = clave;
-    nuevo.info_asoci = info;
-    datos.push_back(nuevo);
 
-    if(!EstaOrdenado()){
-        datos.sort();
+    iterator it;
+
+    if(!Esta_Clave(clave, it)){
+        data<T,U> nuevo;
+        nuevo.clave = clave;
+        nuevo.info_asoci = info;
+
+        datos.insert(it.it, nuevo);
     }
 }
 
@@ -247,8 +260,19 @@ void Diccionario<T, U>::Insertar(const T& clave, const list<U> &info){
  * Si no esta la clave la inserta y añade la informacion asociada.
  */
 template <class T, class U>
-void Diccionario<T,U>::AddSignificado_Palabra(const U & s, const T &p){
-    
+void Diccionario<T,U>::AddSignificado_Palabra(const U& s, const T& p) {
+    iterator it;
+
+    if (Esta_Clave(p, it)) { //Si existe la clave, comprueba que el significado NO esté repetido.
+        if (find(it->info_asoci.begin(), it->info_asoci.end(), s) == it->info_asoci.end()) {
+            it->info_asoci.push_back(s);
+        }
+    }
+    else { //Si no existe la clave, la inserta.
+        list<U> nueva_info;
+        nueva_info.push_back(s);
+        Insertar(p, nueva_info);
+    }
 }
 
 /**
@@ -258,19 +282,13 @@ void Diccionario<T,U>::AddSignificado_Palabra(const U & s, const T &p){
  */
 template <class T, class U>
 list<U> Diccionario<T,U>::getInfo_Asoc(const T & p){
-    
-    for(auto it = begin(); it != end(); it++){
-        if(it->clave <= p){ 
-            
-            if(it->clave == p){ //Si la clave es igual a p, devuelve su info_asociada.
-                return  it->info_asoci;
-            }
-        } else{ //Al estar ordenado, si la clave del iterator es mayor que p ya nunca lo va a encontrar.
-            break;
-        }
-    //Si no encuentra la clave, devuelve una lista vacía.
-    return list<U>();
+    iterator it;
+
+    if(Esta_Clave(p,it)){
+        return it->info_asoci;
     }
+    
+    return list<U>();
 }
 
 /**
@@ -290,46 +308,47 @@ int Diccionario<T,U>::size()const{
  */
 template <class T, class U>
 bool Diccionario<T,U>::Borrar(const T & c){
-    for (auto it = datos.begin(); it != datos.end(); ++it) {
-        if (it->clave == c) {
-            datos.erase(it);
-            return true;
-        }
+    iterator it;
+    
+    if(Esta_Clave(c,it)){
+        datos.erase(it.it); //Usamos el iterador interno de list.
+        return true;
     }
+    
     return false;
 }
 
 /**
- * Union de 2 diccionarios
- * Si una clave aparece en ambos diccionarios en el resultante aparece una sola vez con la union
- * D diccionario cuyas claves queremos eliminar
+ * @brief Crea un diccionario basado en las uniones encontradas entre el Diccionario y D.
+ * @param D Diccionario adjuntado para encontrar uniones.
+ * @pre D debe ser un diccionario inicializado correctamente.
+ * @post Se crea un nuevo diccionario que almacena los elementos de Diccionario unión D.
+ * @return Diccionario de uniones entre Diccionario y D.
  */
 
+ //REVISAR REVISAR REVISAR 
+ 
 template <class T, class U>
-Diccionario<T,U> Diccionario<T,U>::union_diccionarios(const Diccionario<T,U> &D){
-    Diccionario res(*this);
-    typename list<data<T,U> >::const_iterator itD;
-    typename list<data<T,U> >::iterator it;
-    typename list<U>::const_iterator i;
+Diccionario<T,U> Diccionario<T,U>::union_diccionarios(const Diccionario<T,U>& D){
+    Diccionario<T,U> res(*this);
 
-    for (itD = D.datos.begin(); itD != D.datos.end(); ++itD) {
-        bool encontrada = false;
-        for (it = res.datos.begin(); itD != res.datos.end() && !encontrado; ++it) {
-            if (it->clave == itD->clave) {
-                encontrada = true;
-                for (i = itD->info_asoc.begin(); i != itD->info_asoc.end(); ++i) {
-                    if (find(it->info_asoc.begin(), it->info_asoc.end(), *i) == it->info_asoc.end()) {
-                        it->info_asoc.push_back(*i);
-                    }
+    for (auto itD = D.datos.begin(); itD != D.datos.end(); ++itD) {
+
+        if(res.Esta_Clave(itD->clave, it)){
+
+            for (i = itD->info_asoc.begin(); i != itD->info_asoc.end(); ++i) {
+                if ( find( it->info_asoc.begin(), it->info_asoc.end(), *i ) == it->info_asoc.end() ) {
+                    it->info_asoc.push_back(*i);
                 }
             }
-            if(!encontrada)
-                res.datos.push_back(*itD);
-
         }
-        return res;
+        else{
+            res.Insertar(itD->clave, itD->info_asoci)
+        }       
     }
+    return res;
 }
+
 
 template <class T, class U>
 Diccionario<T,U> Diccionario<T,U>::diferencia(const Diccionario &D){
@@ -365,7 +384,9 @@ Diccionario Diccionario<T,U>::interseccion(const Diccionario & D){
 template <class T, class U>
 Diccionario Diccionario<T,U>::Devolver_rango(const T &i, const T & f){
     auto dic_result = new Diccionario();
+    
     for(auto it = datos.begin(); it != datos.end(); it++){
+        
         if(it->clave >= i && it->clave < f){ //comprobamos que se encuentre dentro de [i,f)
             dic_result.Insertar(it->clave, it->info_asoci);
         }
