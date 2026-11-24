@@ -21,6 +21,16 @@ void Diccionario<T,U>::Borrar() {
     datos.clear();
 }
 
+/**
+ * @brief Copia un diccionario en otro.
+ * @param D Diccionario a copiar.
+ */
+template <class T, class U>
+void Diccionario<T,U>::Copiar(const Diccionario<T,U> &D) {
+    datos = D.datos;
+}
+
+
 
 /**
  * @brief Constructor de copia
@@ -29,8 +39,8 @@ void Diccionario<T,U>::Borrar() {
  * @param D Diccionario a copiar
  */
 template <class T, class U>
-Diccionario<T, U>::Diccionario(const Diccionario &D){
-    datos = D.datos;
+Diccionario<T,U>::Diccionario(const Diccionario<T,U> &D){
+    Copiar(D);
 }
 
 /**
@@ -38,7 +48,7 @@ Diccionario<T, U>::Diccionario(const Diccionario &D){
  * @post El diccionario se destruye y libera la memoria ocupada
  */
 template <class T, class U>
-Diccionario<T, U>::~Diccionario(){
+Diccionario<T,U>::~Diccionario(){
     Borrar();
 }
 
@@ -50,8 +60,8 @@ Diccionario<T, U>::~Diccionario(){
  * @return Referencia al diccionario asignado
  */
 template <class T, class U>
-Diccionario<T, U> & operator=(const Diccionario<T, U> &D){
-    if(this != &D){ //no asignarse a sí mismo
+Diccionario<T,U>& Diccionario<T,U>::operator=(const Diccionario<T, U> &D){
+    if(this != &D){ //no asignarse a sí mismo (comparamos this con la dirección (&D))
         Borrar();
         Copiar(D);
     }
@@ -129,7 +139,7 @@ class const_iterator{
          * @brief Operador de desreferenciación constante.
          * @return Referencia constante al elemento que apunta el iterador.
          */
-        const data<T,U>& operator*() {
+        const data<T,U>& operator*() const{
             return *it;
         }
 
@@ -146,7 +156,7 @@ class const_iterator{
          * @brief Operador de acceso a miembros constante.
          * @return Puntero constanteal elemento que apunta el iterador.
          */
-        const data<T,U>* operator->() {
+        const data<T,U>* operator->() const{
             return &(*it);
         }
 
@@ -169,7 +179,7 @@ class const_iterator{
         }
 };
 
-/** ESTE TIENE ERRORES
+/** 
  * @brief Busca la clave p en el diccionario.
  * @param p Clave a buscar.
  * @param it_out Iterador que apuntará al elemento con esa clave si se encuentra, o a la posición donde debería estar si no se encuentra.
@@ -177,12 +187,15 @@ class const_iterator{
  */
 template <class T, class U>
 bool Diccionario<T, U>::Esta_Clave(const T &p, typename Diccionario<T,U>::iterator &it_out){
+    
     for(auto it = datos.begin(); it != datos.end(); ++it){
-        if((*it).clave == p){
-            it_out = it;
+        
+        if(it->clave == p){
+            it_out.it = it;
             return true;
         }
     }
+    it_out.it = datos.end() //si no lo encuentra, apunta a end().
     return false;
 }
 
@@ -233,7 +246,8 @@ void Diccionario<T, U>::Insertar(const T& clave, const list<U> &info){
  * La nueva información se inserta al final de la lista de información.
  * Si no esta la clave la inserta y añade la informacion asociada.
  */
-void AddSignificado_Palabra(const U & s, const T &p){
+template <class T, class U>
+void Diccionario<T,U>::AddSignificado_Palabra(const U & s, const T &p){
     
 }
 
@@ -242,7 +256,8 @@ void AddSignificado_Palabra(const U & s, const T &p){
  * @param p Clave a buscar en el Diccionario.
  * @return Si lo encuentra, devuelve info_asoci. Si no lo encuentra, devuelve una lista vacía.
  */
-list<U> getInfo_Asoc(const T & p){
+template <class T, class U>
+list<U> Diccionario<T,U>::getInfo_Asoc(const T & p){
     
     for(auto it = begin(); it != end(); it++){
         if(it->clave <= p){ 
@@ -262,7 +277,8 @@ list<U> getInfo_Asoc(const T & p){
  * @brief Devuelve el tamaño del Diccionario.
  * @return Tamaño del Diccionario.
  */
-int size()const{
+template <class T, class U>
+int Diccionario<T,U>::size()const{
     return datos.size();
 }
 
@@ -272,7 +288,8 @@ int size()const{
  * @param c es la clave cuyo elemento queremos borrar.
  * @return Devuelve true si se ha borrado el elemento, false si no
  */
-bool Borrar(const T & c){
+template <class T, class U>
+bool Diccionario<T,U>::Borrar(const T & c){
     for (auto it = datos.begin(); it != datos.end(); ++it) {
         if (it->clave == c) {
             datos.erase(it);
@@ -287,20 +304,56 @@ bool Borrar(const T & c){
  * Si una clave aparece en ambos diccionarios en el resultante aparece una sola vez con la union
  * D diccionario cuyas claves queremos eliminar
  */
-Diccionario diferencia(const Diccionario &D);
+
+template <class T, class U>
+Diccionario<T,U> Diccionario<T,U>::union_diccionarios(const Diccionario<T,U> &D){
+    Diccionario res(*this);
+    typename list<data<T,U> >::const_iterator itD;
+    typename list<data<T,U> >::iterator it;
+    typename list<U>::const_iterator i;
+
+    for (itD = D.datos.begin(); itD != D.datos.end(); ++itD) {
+        bool encontrada = false;
+        for (it = res.datos.begin(); itD != res.datos.end() && !encontrado; ++it) {
+            if (it->clave == itD->clave) {
+                encontrada = true;
+                for (i = itD->info_asoc.begin(); i != itD->info_asoc.end(); ++i) {
+                    if (find(it->info_asoc.begin(), it->info_asoc.end(), *i) == it->info_asoc.end()) {
+                        it->info_asoc.push_back(*i);
+                    }
+                }
+            }
+            if(!encontrada)
+                res.datos.push_back(*itD);
+
+        }
+        return res;
+    }
+}
+
+template <class T, class U>
+Diccionario<T,U> Diccionario<T,U>::diferencia(const Diccionario &D){
+    Diccionario res(*this);
+    typename list<data<T,U> >::const_iterator itD;
+    for (itD = D.datos.begin(); itD != D.datos.end(); ++itD){
+        res.Borrar(itD->clave);
+    }
+
+}
 
 /**
  * Interssecion d 2 diccionarios;
  * diccionario con el que se interseca
  */
-Diccionario interseccion(const Diccionario & D);
+template <class T, class U>
+Diccionario Diccionario<T,U>::interseccion(const Diccionario & D){
+    Diccionario res;
+    typename list<data<T,U>>::iterator it;
+    typename list<data<T,U>>::const_iterator itD;
+    for (itD = D.datos.begin() )
+}
 
 
-/**
- * Devuelve un diccionario con las claves en el
- * 	intervalo [i,f)
-
-    */
 /**
  * @brief Devuelve un Diccionario con las claves en el intervalo [i,f)
  * @param i Clave de rango inicial.
@@ -309,7 +362,8 @@ Diccionario interseccion(const Diccionario & D);
  * @post Se crea un diccionario formado exclusivamente por las claves e informaciones asociadas del rango.
  * @return Diccionario con claves de [i,f)
  */
-Diccionario Devolver_rango(const T &i, const T & f){
+template <class T, class U>
+Diccionario Diccionario<T,U>::Devolver_rango(const T &i, const T & f){
     auto dic_result = new Diccionario();
     for(auto it = datos.begin(); it != datos.end(); it++){
         if(it->clave >= i && it->clave < f){ //comprobamos que se encuentre dentro de [i,f)
@@ -326,7 +380,8 @@ Diccionario Devolver_rango(const T &i, const T & f){
  * @brief Devuelve el iterador al principio del Diccionario.
  * @return Iterador a la pos del primer elemento del Diccionario.
  */
-iterator begin(){
+template <class T, class U>
+iterator Diccionario<T,U>::begin(){
     iterator i;
     i.it = datos.begin();
     return i;
@@ -336,7 +391,8 @@ iterator begin(){
  * @brief Devuelve el iterador al final del Diccionario.
  * @return Iterador a la pos posterior del último elemento del Diccionario.
  */
-iterator end(){
+template <class T, class U>
+iterator Diccionario<T,U>::end(){
     iterator i;
     i.it = datos.end();
     return i;
@@ -346,7 +402,8 @@ iterator end(){
  * @brief Devuelve el iterador constante al principio del Diccionario.
  * @return Iterador constante a la pos del primer elemento del Diccionario.
  */
-const_iterator begin(){
+template <class T, class U>
+const_iterator Diccionario<T,U>::begin(){
     const_iterator i_const;
     i_const.it = datos.cbegin(); //usamos el begin constante (cbegin)
     return i_const;
@@ -356,7 +413,8 @@ const_iterator begin(){
  * @brief Devuelve el iterador constante al final del Diccionario.
  * @return Iterador constante a la pos posterior del último elemento del Diccionario.
  */
-const_iterator end(){
+template <class T, class U>
+const_iterator Diccionario<T,U>::end(){
     const_iterator i_const;
     i_const.it = datos.cend(); //usamos el end constante (cend)
     return i_const;
