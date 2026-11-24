@@ -237,7 +237,6 @@ void AddSignificado_Palabra(const U & s, const T &p){
     
 }
 
-
 /**
  * @brief Devuelve la información asociada basada en una clave.
  * @param p Clave a buscar en el Diccionario.
@@ -245,14 +244,18 @@ void AddSignificado_Palabra(const U & s, const T &p){
  */
 list<U> getInfo_Asoc(const T & p){
     
-    for(auto it = begin(); it < end(); it++){
-        //Si la clave es igual a p, devuelve su info_asociada.
-        if(it->clave == p){
-            return  it->info_asoci;
+    for(auto it = begin(); it != end(); it++){
+        if(it->clave <= p){ 
+            
+            if(it->clave == p){ //Si la clave es igual a p, devuelve su info_asociada.
+                return  it->info_asoci;
+            }
+        } else{ //Al estar ordenado, si la clave del iterator es mayor que p ya nunca lo va a encontrar.
+            break;
         }
-    }
     //Si no encuentra la clave, devuelve una lista vacía.
-    return list<U>;
+    return list<U>();
+    }
 }
 
 /**
@@ -265,21 +268,23 @@ int size()const{
 
 
 /**
- * borra un data del diccionario por su clave
- * c es la clave cuyo elemento queremos borrar. Devuelve
- * true si se ha borrado el elemento, false si no
+ * @brief Borra un data del diccionario por su clave
+ * @param c es la clave cuyo elemento queremos borrar.
+ * @return Devuelve true si se ha borrado el elemento, false si no
  */
-bool Borrar(const T & c);
+bool Borrar(const T & c){
+    for (auto it = datos.begin(); it != datos.end(); ++it) {
+        if (it->clave == c) {
+            datos.erase(it);
+            return true;
+        }
+    }
+    return false;
+}
 
 /**
  * Union de 2 diccionarios
  * Si una clave aparece en ambos diccionarios en el resultante aparece una sola vez con la union
- * de las informaciones asociadas.
- */
-Diccionario union_d(const Diccionario & D);
-
-/**
- * elimina las claves del diccionario que aprecen en D
  * D diccionario cuyas claves queremos eliminar
  */
 Diccionario diferencia(const Diccionario &D);
@@ -296,16 +301,63 @@ Diccionario interseccion(const Diccionario & D);
  * 	intervalo [i,f)
 
     */
-
-Diccionario Devolver_rango(const T &i, const T & f);
+/**
+ * @brief Devuelve un Diccionario con las claves en el intervalo [i,f)
+ * @param i Clave de rango inicial.
+ * @param f Clave de rango final.
+ * @pre La clave i debe ser menor que la clave f
+ * @post Se crea un diccionario formado exclusivamente por las claves e informaciones asociadas del rango.
+ * @return Diccionario con claves de [i,f)
+ */
+Diccionario Devolver_rango(const T &i, const T & f){
+    auto dic_result = new Diccionario();
+    for(auto it = datos.begin(); it != datos.end(); it++){
+        if(it->clave >= i && it->clave < f){ //comprobamos que se encuentre dentro de [i,f)
+            dic_result.Insertar(it->clave, it->info_asoci);
+        }
+    } 
+    return dic_result;
+}
 
 
 /** Funciones begin y end para los iteradores**/
 
-iterator begin();
+/**
+ * @brief Devuelve el iterador al principio del Diccionario.
+ * @return Iterador a la pos del primer elemento del Diccionario.
+ */
+iterator begin(){
+    iterator i;
+    i.it = datos.begin();
+    return i;
+}
 
-iterator end();
+/**
+ * @brief Devuelve el iterador al final del Diccionario.
+ * @return Iterador a la pos posterior del último elemento del Diccionario.
+ */
+iterator end(){
+    iterator i;
+    i.it = datos.end();
+    return i;
+}
 
-const_iterator begin();
+/**
+ * @brief Devuelve el iterador constante al principio del Diccionario.
+ * @return Iterador constante a la pos del primer elemento del Diccionario.
+ */
+const_iterator begin(){
+    const_iterator i_const;
+    i_const.it = datos.cbegin(); //usamos el begin constante (cbegin)
+    return i_const;
+}
 
-const_iterator end();
+/**
+ * @brief Devuelve el iterador constante al final del Diccionario.
+ * @return Iterador constante a la pos posterior del último elemento del Diccionario.
+ */
+const_iterator end(){
+    const_iterator i_const;
+    i_const.it = datos.cend(); //usamos el end constante (cend)
+    return i_const;
+}
