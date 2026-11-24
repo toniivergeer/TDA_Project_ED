@@ -4,160 +4,271 @@
 #include <list>
 
 
+/**
+ * @brief Constructor por defecto
+ * @post Se crea un diccionario vacío
+ */
 template <class T, class U>
 Diccionario<T,U>::Diccionario() {
-    // inicializar
 }
 
+/**
+ * @brief Vacía el diccionario y libera la memoria ocupada.
+ * @post El diccionario queda vacío y la memoria ocupada por los elementos se libera.
+ */
 template <class T, class U>
 void Diccionario<T,U>::Borrar() {
-    // vaciar la lista
+    datos.clear();
 }
 
-    /**
-     *Constructor por defecto
-     */
-    template <class T, class U>
-    Diccionario<T, U>::Diccionario(){
-        datos.clear();
-    }
 
-    /**
-     *Constructor de copias
-     */
-    template <class T, class U>
-    Diccionario<T, U>::Diccionario(const Diccionario &D){
-        datos = D.datos;
-    }
+/**
+ * @brief Constructor de copia
+ * @pre El diccionario a copiar debe estar inicializado
+ * @post El diccionario que se crea es una copia del diccionario pasado como parámetro
+ * @param D Diccionario a copiar
+ */
+template <class T, class U>
+Diccionario<T, U>::Diccionario(const Diccionario &D){
+    datos = D.datos;
+}
 
-    /**
-     * Destructor
-     */
-    template <class T, class U>
-    Diccionario<T, U>::~Diccionario(){
+/**
+ * @brief Destructor
+ * @post El diccionario se destruye y libera la memoria ocupada
+ */
+template <class T, class U>
+Diccionario<T, U>::~Diccionario(){
+    Borrar();
+}
+
+/**
+ * @brief Operador de asignación
+ * @pre El diccionario a asignar debe estar inicializado
+ * @post El diccionario que se asigna es una copia del diccionario pasado como parámetro
+ * @param D Diccionario a asignar
+ * @return Referencia al diccionario asignado
+ */
+template <class T, class U>
+Diccionario<T, U> & operator=(const Diccionario<T, U> &D){
+    if(this != &D){ //no asignarse a sí mismo
         Borrar();
+        Copiar(D);
     }
 
-    /**
-     *Operador de asignación
-     */
-    template <class T, class U>
-    Diccionario<T, U> & operator=(const Diccionario<T, U> &D){
-        if(this != &D){
-            Borrar();
-            Copiar(D);
+    return *this; //devolvemos objeto para permitir encadenar asignaciones
+}
+
+/**
+ * @brief Iterador para la clase Diccionario.
+ * @details Permite recorrer los elementos del diccionario.
+ */
+class iterator{
+    private:
+        typename list<data<T,U> >::iterator it;
+        friend class Diccionario<T,U>; //friend para que pueda acceder al iterador desde la clase Diccionario
+    public:
+        
+        /**
+         * @brief Operador de desreferenciación.
+         * @return Referencia al elemento que apunta el iterador.
+         */
+        data<T,U>& operator*() {
+            return *it;
+        }
+
+        /**
+         * @brief Operación de incremento.
+         * @return Referencia al iterador (ya incrementado).
+         */
+        iterator& operator++() {
+            ++it;
+            return *this;
+        }
+
+        /**
+         * @brief Operador de acceso a miembros.
+         * @return Puntero al elemento que apunta el iterador.
+         */
+        data<T,U>* operator->() {
+            return &(*it);
+        }
+
+        /**
+         * @brief Operador de comparación de desigualdad.
+         * @param other iterador a comparar. 
+         * @return true si los iteradores apuntan a elementos diferentes, false en caso contrario.
+         */
+        bool operator!=(const iterator &other) const {
+            return it != other.it;
+        }
+
+        /**
+         * @brief Operador de comparación de igualdad.
+         * @param other iterador a comparar.
+         * @return true si los iteradores apuntan a elementos iguales, false en caso contrario.
+         */
+        bool operator==(const iterator &other) const {
+            return it == other.it;
+        }
+
+};
+
+/**
+ * @brief Iterador constante para la clase Diccionario.
+ * @details Permite recorrer los elementos del diccionario sin modificarlos.
+ */
+class const_iterator{
+    private:
+        typename list<data<T,U> >::const_iterator it;
+        friend class Diccionario<T,U>; //friend para que pueda acceder al iterador desde la clase Diccionario
+    
+    public:
+        
+        /**
+         * @brief Operador de desreferenciación constante.
+         * @return Referencia constante al elemento que apunta el iterador.
+         */
+        const data<T,U>& operator*() {
+            return *it;
+        }
+
+        /**
+         * @brief Operación de incremento constante.
+         * @return Referencia al iterador constante (ya incrementado).
+         */
+        const_iterator& operator++() {
+            ++it;
+            return *this;
+        }
+
+        /**
+         * @brief Operador de acceso a miembros constante.
+         * @return Puntero constanteal elemento que apunta el iterador.
+         */
+        const data<T,U>* operator->() {
+            return &(*it);
+        }
+
+        /**
+         * @brief Operador de comparación de desigualdad constante.
+         * @param other iterador a comparar. 
+         * @return true si los iteradores apuntan a elementos diferentes, false en caso contrario.
+         */
+        bool operator!=(const const_iterator &other) const {
+            return it != other.it;
+        }
+
+        /**
+         * @brief Operador de comparación de igualdad constante.
+         * @param other iterador a comparar.
+         * @return true si los iteradores apuntan a elementos iguales, false en caso contrario.
+         */
+        bool operator==(const const_iterator &other) const {
+            return it == other.it;
+        }
+};
+
+/** ESTE TIENE ERRORES
+ * @brief Busca la clave p en el diccionario.
+ * @param p Clave a buscar.
+ * @param it_out Iterador que apuntará al elemento con esa clave si se encuentra, o a la posición donde debería estar si no se encuentra.
+ * @return true si la clave se encuentra, false en caso contrario.
+ */
+template <class T, class U>
+bool Diccionario<T, U>::Esta_Clave(const T &p, typename Diccionario<T,U>::iterator &it_out){
+    for(auto it = datos.begin(): it != datos.end(); ++it){
+        if((*it).clave == p){
+            it_out = it;
+            return true;
         }
     }
-
-    class iterator{
-        //Completar el iterador
-
-
-    };
-    class const_iterator{
-        //Completar el const_iterator
-
-    };
-
-    /**
-     * Busca la clave p en el diccionario.
-     * p es la clave a buscar. it_out apuntara al elemento con esa clave y en caso
-     * contrario de que no este la clave it_out apuntara a donde debería estar.
-     */
-    template <class T, class U>
-    bool Diccionario<T, U>::Esta_Clave(const T &p, typename Diccionario<T,U>::iterator &it_out){
-        for(auto it = datos.begin(): it != datos.end(); ++it){
-            if((*it).clave == p){
-                it_out = it;
-                return true;
-            }
-        }
-        return false;
-    }
+    return false;
+}
 
 
-    /**
-     * Inserta un nuevo registro en el diccionario.
-     * clave clave usada para insertar en el diccionario
-     * info informacion asociada a la clave que se inserta junto con clave
-     * el diccionario se supone ordenado, ya que insertar inserta en orden
-     */
-    template <class T, class U>
-    void Diccionario<T, U>::Insertar(const T& clave, const list<U> &info){
-        //Buscar la posicion para insertarla en orden
-        //con un bucle for y un iterador
+/** ESTE TIENE ERRORES
+ * @brief Inserta un nuevo registro en el diccionario.
+ * @param clave Clave usada para insertar en el diccionario.
+ * @param info Información asociada a la clave que se inserta junto con la clave.
+ * @post El diccionario se actualiza con el nuevo registro, manteniendo el orden.
+ */
+template <class T, class U>
+void Diccionario<T, U>::Insertar(const T& clave, const list<U> &info){
+    //Buscar la posicion para insertarla en orden
+    //con un bucle for y un iterador
 
-        data<T, U> nuevo;
-        nuevo.clave = clave;
-        nuevo.info = info;
-        datos.push_back(nuevo);
-    }
-
-
-    /**
-     * Añade una nueva informacion asocida a una clave que está en el diccionario.
-     * La nueva información se inserta al final de la lista de información.
-     * Si no esta la clave la inserta y añade la informacion asociada.
-     */
-    void AddSignificado_Palabra(const U & s, const T &p);
+    data<T, U> nuevo;
+    nuevo.clave = clave;
+    nuevo.info_asoci = info;
+    datos.push_back(nuevo);
+}
 
 
-    /**
-     * Devuelve la información (una lista) asociada a una clave p.
-     * devuelve una lista con la informacion asociada a la clave.
-     */
-
-    list<U> getInfo_Asoc(const T & p);
-
-    /**
-     * Devuelve el tamaño del diccionario
-     * tamaño del diccionario
-     */
-    int size()const;
+/**
+ * Añade una nueva informacion asocida a una clave que está en el diccionario.
+ * La nueva información se inserta al final de la lista de información.
+ * Si no esta la clave la inserta y añade la informacion asociada.
+ */
+void AddSignificado_Palabra(const U & s, const T &p);
 
 
-    /**
-     * borra un data del diccionario por su clave
-     * c es la clave cuyo elemento queremos borrar. Devuelve
-     * true si se ha borrado el elemento, false si no
-     */
-    bool Borrar(const T & c);
+/**
+ * Devuelve la información (una lista) asociada a una clave p.
+ * devuelve una lista con la informacion asociada a la clave.
+ */
 
-    /**
-     * Union de 2 diccionarios
-     * Si una clave aparece en ambos diccionarios en el resultante aparece una sola vez con la union
-     * de las informaciones asociadas.
-     */
-    Diccionario union_d(const Diccionario & D);
+list<U> getInfo_Asoc(const T & p);
 
-    /**
-     * elimina las claves del diccionario que aprecen en D
-     * D diccionario cuyas claves queremos eliminar
-     */
-    Diccionario diferencia(const Diccionario &D);
-
-    /**
-     * Interssecion d 2 diccionarios;
-     * diccionario con el que se interseca
-     */
-    Diccionario interseccion(const Diccionario & D);
+/**
+ * Devuelve el tamaño del diccionario
+ * tamaño del diccionario
+ */
+int size()const;
 
 
-    /**
-     * Devuelve un diccionario con las claves en el
-     * 	intervalo [i,f)
+/**
+ * borra un data del diccionario por su clave
+ * c es la clave cuyo elemento queremos borrar. Devuelve
+ * true si se ha borrado el elemento, false si no
+ */
+bool Borrar(const T & c);
 
-     */
+/**
+ * Union de 2 diccionarios
+ * Si una clave aparece en ambos diccionarios en el resultante aparece una sola vez con la union
+ * de las informaciones asociadas.
+ */
+Diccionario union_d(const Diccionario & D);
 
-    Diccionario Devolver_rango(const T &i, const T & f);
+/**
+ * elimina las claves del diccionario que aprecen en D
+ * D diccionario cuyas claves queremos eliminar
+ */
+Diccionario diferencia(const Diccionario &D);
+
+/**
+ * Interssecion d 2 diccionarios;
+ * diccionario con el que se interseca
+ */
+Diccionario interseccion(const Diccionario & D);
 
 
-    /** Funciones begin y end para los iteradores**/
+/**
+ * Devuelve un diccionario con las claves en el
+ * 	intervalo [i,f)
 
-    iterator begin();
+    */
 
-    iterator end();
+Diccionario Devolver_rango(const T &i, const T & f);
 
-    const_iterator begin();
 
-    const_iterator end();
+/** Funciones begin y end para los iteradores**/
+
+iterator begin();
+
+iterator end();
+
+const_iterator begin();
+
+const_iterator end();
