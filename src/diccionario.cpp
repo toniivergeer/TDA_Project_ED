@@ -177,7 +177,7 @@ class const_iterator{
  */
 template <class T, class U>
 bool Diccionario<T, U>::Esta_Clave(const T &p, typename Diccionario<T,U>::iterator &it_out){
-    for(auto it = datos.begin(): it != datos.end(); ++it){
+    for(auto it = datos.begin(); it != datos.end(); ++it){
         if((*it).clave == p){
             it_out = it;
             return true;
@@ -186,8 +186,28 @@ bool Diccionario<T, U>::Esta_Clave(const T &p, typename Diccionario<T,U>::iterat
     return false;
 }
 
+/**
+ * @brief Comprueba si el diccionario está ordenado (por claves).
+ * @return true si el diccionario está ordenado, false en caso contrario.
+ */
+template <class T, class U>
+bool Diccionario<T,U>::Esta_Ordenado() const {
+    bool estaOrdenado = true;
+    if(datos.size() > 1) { //Un diccionario vacío o con un solo elemento está ordenado
+        auto it = datos.begin();
+        auto next_it = std::next(it);
+        while(next_it != datos.end() && estaOrdenado) {
+            if((*it).clave > (*next_it).clave) {
+                estaOrdenado = false;
+            }
+            ++it;
+            ++next_it;
+        }
+    }
+    return estaOrdenado;
+}
 
-/** ESTE TIENE ERRORES
+/** 
  * @brief Inserta un nuevo registro en el diccionario.
  * @param clave Clave usada para insertar en el diccionario.
  * @param info Información asociada a la clave que se inserta junto con la clave.
@@ -195,13 +215,16 @@ bool Diccionario<T, U>::Esta_Clave(const T &p, typename Diccionario<T,U>::iterat
  */
 template <class T, class U>
 void Diccionario<T, U>::Insertar(const T& clave, const list<U> &info){
-    //Buscar la posicion para insertarla en orden
-    //con un bucle for y un iterador
-
+    //Buscar la posicion para insertarla en orden.
+    //con un bucle for y un iterador.
     data<T, U> nuevo;
     nuevo.clave = clave;
     nuevo.info_asoci = info;
     datos.push_back(nuevo);
+
+    if(!EstaOrdenado()){
+        datos.sort();
+    }
 }
 
 
@@ -210,21 +233,35 @@ void Diccionario<T, U>::Insertar(const T& clave, const list<U> &info){
  * La nueva información se inserta al final de la lista de información.
  * Si no esta la clave la inserta y añade la informacion asociada.
  */
-void AddSignificado_Palabra(const U & s, const T &p);
+void AddSignificado_Palabra(const U & s, const T &p){
+    
+}
 
 
 /**
- * Devuelve la información (una lista) asociada a una clave p.
- * devuelve una lista con la informacion asociada a la clave.
+ * @brief Devuelve la información asociada basada en una clave.
+ * @param p Clave a buscar en el Diccionario.
+ * @return Si lo encuentra, devuelve info_asoci. Si no lo encuentra, devuelve una lista vacía.
  */
-
-list<U> getInfo_Asoc(const T & p);
+list<U> getInfo_Asoc(const T & p){
+    
+    for(auto it = begin(); it < end(); it++){
+        //Si la clave es igual a p, devuelve su info_asociada.
+        if(it->clave == p){
+            return  it->info_asoci;
+        }
+    }
+    //Si no encuentra la clave, devuelve una lista vacía.
+    return list<U>;
+}
 
 /**
- * Devuelve el tamaño del diccionario
- * tamaño del diccionario
+ * @brief Devuelve el tamaño del Diccionario.
+ * @return Tamaño del Diccionario.
  */
-int size()const;
+int size()const{
+    return datos.size();
+}
 
 
 /**
