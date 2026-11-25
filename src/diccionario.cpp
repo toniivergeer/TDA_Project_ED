@@ -18,7 +18,7 @@ Diccionario<T,U>::Diccionario() {
  * @post El diccionario queda vacío y la memoria ocupada por los elementos se libera.
  */
 template <class T, class U>
-void Diccionario<T,U>::Borrar() {
+void Diccionario<T,U>::VaciarDiccionario() {
     datos.clear();
 }
 
@@ -63,7 +63,7 @@ Diccionario<T,U>::~Diccionario(){
 template <class T, class U>
 Diccionario<T,U>& Diccionario<T,U>::operator=(const Diccionario<T, U> &D){
     if(this != &D){ //no asignarse a sí mismo (comparamos this con la dirección (&D))
-        Borrar();
+        VaciarDiccionario();
         Copiar(D);
     }
 
@@ -255,9 +255,9 @@ void Diccionario<T, U>::Insertar(const T& clave, const list<U> &info){
 
 
 /**
- * Añade una nueva informacion asocida a una clave que está en el diccionario.
- * La nueva información se inserta al final de la lista de información.
- * Si no esta la clave la inserta y añade la informacion asociada.
+ * @brief Añade una nueva informacion asocida a una clave que está en el diccionario.
+ * @post La nueva información se inserta al final de la lista de información.
+ * @post Si no esta la clave la inserta y añade la informacion asociada.
  */
 template <class T, class U>
 void Diccionario<T,U>::AddSignificado_Palabra(const U& s, const T& p) {
@@ -325,51 +325,57 @@ bool Diccionario<T,U>::Borrar(const T & c){
  * @post Se crea un nuevo diccionario que almacena los elementos de Diccionario unión D.
  * @return Diccionario de uniones entre Diccionario y D.
  */
-
- //REVISAR REVISAR REVISAR 
- 
 template <class T, class U>
 Diccionario<T,U> Diccionario<T,U>::union_diccionarios(const Diccionario<T,U>& D){
     Diccionario<T,U> res(*this);
 
     for (auto itD = D.datos.begin(); itD != D.datos.end(); ++itD) {
 
-        if(res.Esta_Clave(itD->clave, it)){
-
-            for (i = itD->info_asoc.begin(); i != itD->info_asoc.end(); ++i) {
-                if ( find( it->info_asoc.begin(), it->info_asoc.end(), *i ) == it->info_asoc.end() ) {
-                    it->info_asoc.push_back(*i);
-                }
-            }
+        for (auto i = itD->info_asoc.begin(); i != itD->info_asoc.end(); ++i) {
+            res.AddSignificado_Palabra(*i, itD->clave); //Este método ya hace las comprobaciones necesarias.
         }
-        else{
-            res.Insertar(itD->clave, itD->info_asoci)
-        }       
-    }
+    }       
+
     return res;
 }
 
-
+/**
+ * @brief Crea un diccionario formado por las diferencias entre el original y D.
+ * @param D Diccionario a comparar con el original.
+ * @pre D debe estar inicializado correctamente.
+ * @return Diccionario nuevo formado por las diferencias entre ambos.
+ */
 template <class T, class U>
 Diccionario<T,U> Diccionario<T,U>::diferencia(const Diccionario &D){
-    Diccionario res(*this);
-    typename list<data<T,U> >::const_iterator itD;
-    for (itD = D.datos.begin(); itD != D.datos.end(); ++itD){
-        res.Borrar(itD->clave);
+    Diccionario<T,U> res(*this);
+    
+    for (auto itD = D.datos.begin(); itD != D.datos.end(); ++itD){
+        res.Borrar(itD->clave); //Borrar ya comprueba si existe la clave. 
     }
+
+    return res;
 
 }
 
 /**
- * Interssecion d 2 diccionarios;
- * diccionario con el que se interseca
+ * @brief Crea un diccionario formado por la intersección entre el original y D.
+ * @param D diccionario con el que se interseca el original.
+ * @pre D debe estar inicializado correctamente.
+ * @return Diccionario intersecado.
  */
 template <class T, class U>
 Diccionario Diccionario<T,U>::interseccion(const Diccionario & D){
-    Diccionario res;
-    typename list<data<T,U>>::iterator it;
-    typename list<data<T,U>>::const_iterator itD;
-    for (itD = D.datos.begin() )
+    Diccionario<T,U> res;
+
+    for (auto itD = D.datos.begin(); itD != datos.end(); itD++){
+        const_iterator it_insert;
+
+        if(D.Esta_Clave(itD->clave, it_insert)){
+            res.Insertar(itD->clave, itD->info_asoci);
+        }
+    }
+
+    return res;
 }
 
 
