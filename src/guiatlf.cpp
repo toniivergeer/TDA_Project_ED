@@ -186,27 +186,78 @@ class Guia_Tlf{
         }
 
         /**
-         * @brief Clase para iterar sobre la guía.
+         * @brief Iterador para la clase Map.
+         * @details Permite recorrer los elementos de la Guía de teléfonos.
          */
         class iterator{
             private:
-            
+                typename map<string,string>::iterator it;
+                friend class Guia_Tlf; //friend para que pueda acceder al iterador desde la clase Guia_Tlf
             public:
+                
+                /**
+                 * @brief Operador de desreferenciación.
+                 * @return Referencia al elemento que apunta el iterador.
+                 */
+                pair<const string,string>& operator*() {
+                    return *it;
+                }
 
-        }
+                /**
+                 * @brief Operación de incremento.
+                 * @return Referencia al iterador (ya incrementado).
+                 */
+                iterator& operator++() {
+                    ++it;
+                    return *this;
+                }
+
+                /**
+                 * @brief Operador de acceso a miembros.
+                 * @return Puntero al elemento que apunta el iterador.
+                 */
+                pair<const string,string>* operator->() {
+                    return &(*it);
+                }
+
+                /**
+                 * @brief Operador de comparación de desigualdad.
+                 * @param other iterador a comparar. 
+                 * @return true si los iteradores apuntan a elementos diferentes, false en caso contrario.
+                 */
+                bool operator!=(const iterator &other) const {
+                    return it != other.it;
+                }
+
+                /**
+                 * @brief Operador de comparación de igualdad.
+                 * @param other iterador a comparar.
+                 * @return true si los iteradores apuntan a elementos iguales, false en caso contrario.
+                 */
+                bool operator==(const iterator &other) const {
+                    return it == other.it;
+                }
+
+        };
 
         /**
          * @brief Inicializa un iterator al comienzo de la guía.
+         * @return Iterador a la pos del primer elemento del objeto de Guia_Tlf.
          */
         iterator begin(){
-
+            iterator i;
+            i.it = datos.begin();
+            return i;
         }
 
         /**
          * @brief Inicializa un iterator al final de la guía.
+         * @return Iterador a la pos posterior al último elemento del objeto de Guia_Tlf.
          */
         iterator end(){
-
+            iterator i;
+            i.it = datos.end();
+            return i;
         }
 
 }; // Fin de la clase Guia_Tlf
