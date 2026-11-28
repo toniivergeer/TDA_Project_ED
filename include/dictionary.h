@@ -20,65 +20,61 @@ private:
 public:
 
   /**
-   * @brief Constructor por defecto
-   *
-   * Crea un Dictionary vacío
+   * @brief Constructor por defecto.
+   * @post Crea un diccionario (tipo set) vacío.
    */
   Dictionary();
 
   /**
-   * @brief Constructor de copia
-   *
-   * Crea un Dictionary con el mismo contenido que el que se pasa como argumento
-   *
-   * @param other Dictionary que se quiere copiar
+   * @brief Construcor de copia.
+   * @param other Dictionary que será copiado en el nuevo.
+   * @post Crea un Dictionary con el mismo contenido que \a other
    */
   Dictionary(const Dictionary& other);
 
   /**
    * @brief Destructor
-   *
-   * Limpia todos los elementos del Dictionary antes de borrarlo
+   * @post Limpia todos los elementos del Dictionary antes de borrarlo.
    */
   ~Dictionary();
 
   /**
-   *  \brief Limpia el Dictionary
-   *
-   *  Elimina todas las palabras contenidas en el conjunto
+   * @brief Limpia el Dictionary.
+   * @post Elimina todas las palabras contenidas en el conjunto.
    */
   void clear();
 
   /**
-   * @brief Tamaño del diccionario
-   *
-   * @return Número de palabras guardadas en el diccionario
+   * @brief Tamaño del diccionario.
+   * @return Número de palabras guardadas en el Dictionary.
    */
   unsigned int size()const;
 
   /**
-   * @brief Devuelve las palabras en el diccionario con una longitud dada
-   * @param length Longitud de las palabras buscadas
-   * @return Vector de palabras con la longitud desdeada
+   * @brief Devuelve las palabras en el Dictionary con una longitud dada.
+   * @param length Longitud de las palabras buscadas.
+   * @return Vector de palabras con la longitud deseada.
    */
-  vector<string> wordsOfLength(int length);
+  vector<string> wordsOfLength(int length) const;
 
   /**
    * @brief Indica si una palabra esta en el diccionario o no.
    *
-   * Este método comprueba si una determinada palabra se encuentra o no en el dicccionario
+   * @note Este método comprueba si una determinada palabra se encuentra o no en el dicccionario
    *
    * @param palabra: la palabra que se quiere buscar.
    * @return Booleano indicando si la palabra existe o no en el diccionario
    */
-  bool exists(const string& val)const{return words.count(val) > 0;}
+  bool exists(const string& val)const{
+    return words.count(val) > 0;
+  }
 
   /**
-   * @brief Indica el numero de apariciones de una letra.
-   * @param c letra a buscar.
-   * @return Un entero indicando el numero de apariciones.
+   * @brief Indica el número de apariciones de una letra.
+   * @param c Letra a buscar.
+   * @return Un entero indicando el número de apariciones.
    */
-  int getOccurrences(const char c);
+  int getOccurrences(const char c) const;
 
   /**
    * @brief Añade al diccionario actual el que se pasa como argumento
@@ -90,7 +86,9 @@ public:
    * @brief Comprueba si el diccionario está vacio.
    * @return true si el diccionario está vacío, false en caso contrario
    */
-  bool empty()const{return words.empty();}
+  bool empty()const{
+    return words.empty();
+  }
 
   /**
    * @brief Elimina una palabra del diccionario
@@ -99,7 +97,9 @@ public:
    *
    * @return Booleano que indica si la palabra se ha borrado del diccionario
    */
-  bool erase(const string &val){return words.erase(val) > 0;}
+  bool erase(const string &val){
+    return words.erase(val) > 0;
+  }
 
   /**
    * @brief Inserta una palabra en el diccionario
@@ -112,30 +112,27 @@ public:
 
 
   /**
-   * @brief Sobrecarga del operador de asignación
+   * @brief Sobrecarga del operador de asignación.
+   * @note devuelve una referencia al propio objeto Dictionary; permite encadenar asignaciones
    */
   Dictionary& operator=(const Dictionary &dic);
 
   /**
-   * @brief Sobrecarga del operador de entrada
-   *
-   * Permite leer las palabras de un fichero de texto e introducirlas en el
-   * diccionario
-   *
-   * @param is Flujo de entrada
-   * @param dic Diccionario a rellenar
-   * @return Flujo de entrada para poder encadenar el operador
+   * @brief Sobrecarga del operador de entrada.
+   * @post Lee las palabras de un fichero de texto y en las inserta el diccionario.
+   * @param is Flujo de entrada.
+   * @param dic Diccionario a rellenar.
+   * @return Flujo de entrada para poder encadenar el operador.
    */
   friend istream& operator>>(istream &is, Dictionary &dic);
 
   /**
-   * @brief Sobrecarga del operador de salida
-   *
-   * Permite imprimir el diccionario completo a un flujo de salida
-   *
-   * @param os Flujo de salida, donde imprimir el diccionario
-   * @param dic Diccionario a imprimir
-   * @return Flujo de salida, para poder encadenar el operador
+   * @brief Sobrecarga del operador de salida.
+   * 
+   * @post Imprime el diccionario completo a un flujo de salida.
+   * @param os Flujo de salida, donde imprimir el Dictionary.
+   * @param dic Dictionary a imprimir.
+   * @return Flujo de salida, para poder encadenar el operador.
    */
   friend ostream& operator<<(ostream &os, const Dictionary &dic);
 

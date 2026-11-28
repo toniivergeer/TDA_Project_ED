@@ -73,6 +73,7 @@ vector<string> Dictionary::wordsOfLength(int length) const{
     return result;
 }
 
+
 /**
  * @brief Indica el número de apariciones de una letra.
  * @param c Letra a buscar.
@@ -86,6 +87,29 @@ int Dictionary::getOccurrences(const char c) const{
     }
 
     return occurrences;
+}
+
+/**
+ * @brief Añade al diccionario actual el que se pasa como argumento
+ * @param dic diccionario pasado como argumento.
+ */
+void Dictionary::anade(const Dictionary &dic){
+    
+    for(auto it = dic.words.begin(); it != dic.words.end(); ++it){
+        insert(*it);
+    }
+
+}
+
+/**
+ * @brief Inserta una palabra en el diccionario
+ *
+ * @param val palaba a insertar en el diccionario
+ * @return Booleano que indica si la inserción ha tenido éxito. Una palabra se inserta
+ * con éxito si no existía previamente en el diccionario
+ */
+bool Dictionary::insert(const string &val){
+    return words.insert(val).second;
 }
 
 /**
