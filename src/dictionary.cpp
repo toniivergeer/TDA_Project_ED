@@ -33,7 +33,7 @@ Dictionary::~Dictionary(){
  * @brief Limpia el Dictionary.
  * @post Elimina todas las palabras contenidas en el conjunto.
  */
-Dictionary::clear(){
+void Dictionary::clear(){
     words.clear();
 }
 
@@ -50,7 +50,7 @@ unsigned int Dictionary::size() const{
  * @param length Longitud de las palabras buscadas.
  * @return Vector de palabras con la longitud deseada.
  */
-vector<string> Dictionary::wordsOfLength(int length){
+vector<string> Dictionary::wordsOfLength(int length) const{ 
     vector<string> result;
     
     if(length < 0){
@@ -78,7 +78,7 @@ vector<string> Dictionary::wordsOfLength(int length){
  * @param c Letra a buscar.
  * @return Un entero indicando el número de apariciones.
  */
-int Dictionary::getOccurrences(const char c){
+int Dictionary::getOccurrences(const char c) const{
     int occurrences = 0;
 
     for(set<string>::iterator it = words.begin(); it != words.end(); ++it){
@@ -108,13 +108,12 @@ Dictionary & Dictionary::operator=(const Dictionary & dic){
  * @return Flujo de entrada para poder encadenar el operador.
  */
 istream & operator>>(istream & is, Dictionary & dic){
-    Dictionary aux;
+    dic.clear();
     string word;
 
     while(is >> word){
-        aux.insert(word);   // insert ignora repetidas.
+        dic.insert(word);   // insert ignora repetidas.
     }
-    dic = aux;
     
     return is;
 }
