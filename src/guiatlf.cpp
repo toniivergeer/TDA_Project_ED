@@ -115,7 +115,12 @@ class Guia_Tlf{
          * @return Nueva guía resultado de unir el objeto al que apunta this y g
          */
         Guia_Tlf operator+(const Guia_Tlf & g){
+            Guia_Tlf res(*this);
+            for(auto it = g.datos.begin(); it != g.datos.end(); ++it){
+                res.insert(it->first, it->second);
+            }
 
+            return res;
         }
 
         /**
@@ -124,7 +129,17 @@ class Guia_Tlf{
          * @return Nueva guía resultado de la diferencia del objeto al que apunta y this.
          */
         Guia_Tlf operator-(const Guia_Tlf & g){
+            Guia_Tlf res(*this);
             
+            for(auto it = g.datos.begin(); it != g.datos.end(); ++it){
+                
+                auto it_find = res.datos.find(it->first);
+                if( it_find != res.datos.end()){
+                    res.borrar(it->first);
+                }
+            }
+
+            return res;
         }
 
         /**
@@ -134,7 +149,20 @@ class Guia_Tlf{
          * @return Nueva guía sin nombres mayores que \a nombre 
          */
         Guia_Tlf previos(const string & nombre, const string & tlf){
+            Guia_Tlf res;
+            it_find = datos.find(nombre);
+            
+            if(it_find != datos.end() && it_find->second == tlf){
 
+                for(auto it = datos.begin(); it != it_find; ++it){
+
+                    res.insert(it->first,it->second);
+
+                }
+            }
+
+            return res;
+            
         }
 
         /**
@@ -143,7 +171,19 @@ class Guia_Tlf{
          * @return Nueva guía resultado de la intersección.
          */
         Guia_Tlf inter(const Guia_Tlf & g){
+            Guia_Tlf res;
 
+            for(auto itG = g.datos.begin(); itG != g.datos.end(); ++itG){
+                
+                for(auto it = datos.begin(); it != datos.end(); ++it){
+                    
+                    if(it->first == itG->first && it->second == itG->second){
+                        res.insert(it->first, it->second);
+                    }
+                }
+            }
+
+            return res;
         }
 
         /**
@@ -152,7 +192,11 @@ class Guia_Tlf{
          * @param newtlf Nuevo teléfono para \a nombre
          */
         void modi(const string & nombre, const string & newtlf){
+            auto it_find = datos.find(nombre);
 
+            if(it_find != datos.end()){
+                it->second = newtlf;
+            }
         }
 
         /**
@@ -162,6 +206,22 @@ class Guia_Tlf{
          * @note Recordar que la guía está ordenada por orden alfabético.
          */
         Guia_Tlf filtro(const string & c){
+            Guia_Tlf res;
+
+            for(auto it = datos.begin(); it != datos.end(); ++it){
+                
+                /*  Aclaración:
+                    Para resolver este apartado nos hemos ayudado de la Inteligencia Artifical.
+                    Necesitábamos un modo de comparar los nombres que comenzaran por los mismos
+                    carácteres que c. Entonces, nos ha propuesto esta solución: substr(0, c.size())
+                    extrae del nombre tantos caracteres como tenga c.
+                */
+                if(it->first.substr(0,c.size()) == c){
+                    res.insert(it->first, it->second);
+                }
+            }
+
+            return res;
 
         }
 
