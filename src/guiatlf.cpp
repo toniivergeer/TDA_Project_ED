@@ -232,7 +232,12 @@ class Guia_Tlf{
          * @return Flujo de salida.
          */
         friend ostream & operator<<(ostream & os, Guia_Tlf & g){
+            for(auto it = g.datos.begin(); it != g.datos.end(); ++it){
 
+                os << it->first << ": " << it->second << endl;
+            }
+
+            return os;
         }
 
         /**
@@ -242,7 +247,18 @@ class Guia_Tlf{
          * @return Flujo de entrada.
          */
         friend istream & operator>>(istream & is, Guia_Tlf & g){
+            string nombre, tlf;
 
+            /*  Aclaración:
+                Para resolver este apartado nos hemos ayudado de la Inteligencia Artifical.
+                Necesitábamos un modo de leer indefinidamente datos hasta que llegue al final
+                o no pueda leer los dos datos correctamente. Se nos ha proporcionado esta solución.
+            */
+            while(is >> nombre >> tlf){
+                g.insert(nombre,tlf);
+            }
+
+            return is;
         }
 
         /**
