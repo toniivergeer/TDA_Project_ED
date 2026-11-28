@@ -1,9 +1,5 @@
 #include "diccionario.h"
 #include <algorithm>
-#include <iostream>
-#include <string>
-#include <list>
-
 
 /**
  * @brief Constructor por defecto
@@ -50,7 +46,7 @@ Diccionario<T,U>::Diccionario(const Diccionario<T,U> &D){
  */
 template <class T, class U>
 Diccionario<T,U>::~Diccionario(){
-    Borrar();
+    VaciarDiccionario();
 }
 
 /**
@@ -70,115 +66,6 @@ Diccionario<T,U>& Diccionario<T,U>::operator=(const Diccionario<T, U> &D){
     return *this; //devolvemos objeto para permitir encadenar asignaciones
 }
 
-/**
- * @brief Iterador para la clase Diccionario.
- * @details Permite recorrer los elementos del diccionario.
- */
-class iterator{
-    private:
-        typename list<data<T,U> >::iterator it;
-        friend class Diccionario<T,U>; //friend para que pueda acceder al iterador desde la clase Diccionario
-    public:
-        
-        /**
-         * @brief Operador de desreferenciación.
-         * @return Referencia al elemento que apunta el iterador.
-         */
-        data<T,U>& operator*() {
-            return *it;
-        }
-
-        /**
-         * @brief Operación de incremento.
-         * @return Referencia al iterador (ya incrementado).
-         */
-        iterator& operator++() {
-            ++it;
-            return *this;
-        }
-
-        /**
-         * @brief Operador de acceso a miembros.
-         * @return Puntero al elemento que apunta el iterador.
-         */
-        data<T,U>* operator->() {
-            return &(*it);
-        }
-
-        /**
-         * @brief Operador de comparación de desigualdad.
-         * @param other iterador a comparar. 
-         * @return true si los iteradores apuntan a elementos diferentes, false en caso contrario.
-         */
-        bool operator!=(const iterator &other) const {
-            return it != other.it;
-        }
-
-        /**
-         * @brief Operador de comparación de igualdad.
-         * @param other iterador a comparar.
-         * @return true si los iteradores apuntan a elementos iguales, false en caso contrario.
-         */
-        bool operator==(const iterator &other) const {
-            return it == other.it;
-        }
-
-};
-
-/**
- * @brief Iterador constante para la clase Diccionario.
- * @details Permite recorrer los elementos del diccionario sin modificarlos.
- */
-class const_iterator{
-    private:
-        typename list<data<T,U> >::const_iterator it;
-        friend class Diccionario<T,U>; //friend para que pueda acceder al iterador desde la clase Diccionario
-    
-    public:
-        
-        /**
-         * @brief Operador de desreferenciación constante.
-         * @return Referencia constante al elemento que apunta el iterador.
-         */
-        const data<T,U>& operator*() const{
-            return *it;
-        }
-
-        /**
-         * @brief Operación de incremento constante.
-         * @return Referencia al iterador constante (ya incrementado).
-         */
-        const_iterator& operator++() {
-            ++it;
-            return *this;
-        }
-
-        /**
-         * @brief Operador de acceso a miembros constante.
-         * @return Puntero constanteal elemento que apunta el iterador.
-         */
-        const data<T,U>* operator->() const{
-            return &(*it);
-        }
-
-        /**
-         * @brief Operador de comparación de desigualdad constante.
-         * @param other iterador a comparar. 
-         * @return true si los iteradores apuntan a elementos diferentes, false en caso contrario.
-         */
-        bool operator!=(const const_iterator &other) const {
-            return it != other.it;
-        }
-
-        /**
-         * @brief Operador de comparación de igualdad constante.
-         * @param other iterador a comparar.
-         * @return true si los iteradores apuntan a elementos iguales, false en caso contrario.
-         */
-        bool operator==(const const_iterator &other) const {
-            return it == other.it;
-        }
-};
 
 /** 
  * @brief Busca la clave p en el diccionario.
@@ -207,31 +94,9 @@ bool Diccionario<T, U>::Esta_Clave(const T &p, typename Diccionario<T,U>::iterat
             return false;
         }
     }
-    it_out.it = datos.end() //si no lo encuentra, apunta a end().
+    it_out.it = datos.end(); //si no lo encuentra, apunta a end().
     return false;
 }
-/*
-METODO AUXILIAR. CAE EN DESUSO.
-@brief Comprueba si el diccionario está ordenado (por claves).
-@return true si el diccionario está ordenado, false en caso contrario.
-
-template <class T, class U>
-bool Diccionario<T,U>::Esta_Ordenado() const {
-    bool estaOrdenado = true;
-    if(datos.size() > 1) { //Un diccionario vacío o con un solo elemento está ordenado
-        auto it = datos.begin();
-        auto next_it = std::next(it);
-        while(next_it != datos.end() && estaOrdenado) {
-            if((*it).clave > (*next_it).clave) {
-                estaOrdenado = false;
-            }
-            ++it;
-            ++next_it;
-        }
-    }
-    return estaOrdenado;
-}
-*/
 
 /** 
  * @brief Inserta un nuevo registro en el diccionario.
@@ -296,7 +161,7 @@ list<U> Diccionario<T,U>::getInfo_Asoc(const T & p){
  * @return Tamaño del Diccionario.
  */
 template <class T, class U>
-int Diccionario<T,U>::size()const{
+int Diccionario<T,U>::size() const{
     return datos.size();
 }
 
@@ -326,13 +191,13 @@ bool Diccionario<T,U>::Borrar(const T & c){
  * @return Diccionario de uniones entre Diccionario y D.
  */
 template <class T, class U>
-Diccionario<T,U> Diccionario<T,U>::union_diccionarios(const Diccionario<T,U>& D){
+Diccionario<T,U> Diccionario<T,U>::union_diccionarios(const Diccionario<T,U>& D) const{
     Diccionario<T,U> res(*this);
 
     for (auto itD = D.datos.begin(); itD != D.datos.end(); ++itD) {
 
         for (auto i = itD->info_asoc.begin(); i != itD->info_asoc.end(); ++i) {
-            res.AddSignificado_Palabra(*i, itD->clave); //Este método ya hace las comprobaciones necesarias.
+            res.AddSignificado_Palabra(*i, itD->clave); // Este método ya hace las comprobaciones necesarias.
         }
     }       
 
@@ -346,7 +211,7 @@ Diccionario<T,U> Diccionario<T,U>::union_diccionarios(const Diccionario<T,U>& D)
  * @return Diccionario nuevo formado por las diferencias entre ambos.
  */
 template <class T, class U>
-Diccionario<T,U> Diccionario<T,U>::diferencia(const Diccionario &D){
+Diccionario<T,U> Diccionario<T,U>::diferencia(const Diccionario &D) const{
     Diccionario<T,U> res(*this);
     
     for (auto itD = D.datos.begin(); itD != D.datos.end(); ++itD){
@@ -364,13 +229,13 @@ Diccionario<T,U> Diccionario<T,U>::diferencia(const Diccionario &D){
  * @return Diccionario intersecado.
  */
 template <class T, class U>
-Diccionario Diccionario<T,U>::interseccion(const Diccionario & D){
+Diccionario<T,U> Diccionario<T,U>::interseccion(const Diccionario & D){
     Diccionario<T,U> res;
 
-    for (auto itD = D.datos.begin(); itD != datos.end(); itD++){
-        const_iterator it_insert;
+    for (auto itD = D.datos.begin(); itD != D.datos.end(); itD++){
+        iterator it_insert;
 
-        if(D.Esta_Clave(itD->clave, it_insert)){
+        if(Esta_Clave(itD->clave, it_insert)){
             res.Insertar(itD->clave, itD->info_asoci);
         }
     }
@@ -388,8 +253,8 @@ Diccionario Diccionario<T,U>::interseccion(const Diccionario & D){
  * @return Diccionario con claves de [i,f)
  */
 template <class T, class U>
-Diccionario Diccionario<T,U>::Devolver_rango(const T &i, const T & f){
-    auto dic_result = new Diccionario();
+Diccionario<T,U> Diccionario<T,U>::Devolver_rango(const T &i, const T & f) const{
+    Diccionario<T,U> dic_result;
     
     for(auto it = datos.begin(); it != datos.end(); it++){
         
@@ -408,7 +273,7 @@ Diccionario Diccionario<T,U>::Devolver_rango(const T &i, const T & f){
  * @return Iterador a la pos del primer elemento del Diccionario.
  */
 template <class T, class U>
-iterator Diccionario<T,U>::begin(){
+typename Diccionario<T,U>::iterator Diccionario<T,U>::begin(){
     iterator i;
     i.it = datos.begin();
     return i;
@@ -419,7 +284,7 @@ iterator Diccionario<T,U>::begin(){
  * @return Iterador a la pos posterior del último elemento del Diccionario.
  */
 template <class T, class U>
-iterator Diccionario<T,U>::end(){
+typename Diccionario<T,U>::iterator Diccionario<T,U>::end(){
     iterator i;
     i.it = datos.end();
     return i;
@@ -430,7 +295,7 @@ iterator Diccionario<T,U>::end(){
  * @return Iterador constante a la pos del primer elemento del Diccionario.
  */
 template <class T, class U>
-const_iterator Diccionario<T,U>::begin(){
+typename Diccionario<T,U>::const_iterator Diccionario<T,U>::begin() const{
     const_iterator i_const;
     i_const.it = datos.cbegin(); //usamos el begin constante (cbegin)
     return i_const;
@@ -441,7 +306,7 @@ const_iterator Diccionario<T,U>::begin(){
  * @return Iterador constante a la pos posterior del último elemento del Diccionario.
  */
 template <class T, class U>
-const_iterator Diccionario<T,U>::end(){
+typename Diccionario<T,U>::const_iterator Diccionario<T,U>::end() const{
     const_iterator i_const;
     i_const.it = datos.cend(); //usamos el end constante (cend)
     return i_const;
