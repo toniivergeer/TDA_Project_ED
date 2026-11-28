@@ -1,8 +1,7 @@
 #include "guiatlf.h"
-#include <algorithm>
+#include <map>
 #include <iostream>
 #include <string>
-#include <list>
 
 
 class Guia_Tlf{
@@ -98,7 +97,7 @@ class Guia_Tlf{
          * @return Cantidad de teléfonos asociados al nombre.
          * @note Al ser map debe ser 0 o 1. Si fuese multimap, podría ser más de uno.
          */
-        unsigned int contabiliza(const string & nombre){
+        unsigned int contabiliza(const string & nombre) const{
             return datos.count(nombre);
         }
 
@@ -114,7 +113,7 @@ class Guia_Tlf{
          * @param g Guía que se une a la original.
          * @return Nueva guía resultado de unir el objeto al que apunta this y g
          */
-        Guia_Tlf operator+(const Guia_Tlf & g){
+        Guia_Tlf operator+(const Guia_Tlf & g) const{
             Guia_Tlf res(*this);
             for(auto it = g.datos.begin(); it != g.datos.end(); ++it){
                 res.insert(it->first, it->second);
@@ -128,7 +127,7 @@ class Guia_Tlf{
          * @param g Guía a restar.
          * @return Nueva guía resultado de la diferencia del objeto al que apunta y this.
          */
-        Guia_Tlf operator-(const Guia_Tlf & g){
+        Guia_Tlf operator-(const Guia_Tlf & g) const{
             Guia_Tlf res(*this);
             
             for(auto it = g.datos.begin(); it != g.datos.end(); ++it){
@@ -147,10 +146,12 @@ class Guia_Tlf{
          * @param nombre Nombre delimitador.
          * @param tlf Teléfono asociado a \a nombre.
          * @return Nueva guía sin nombres mayores que \a nombre 
+         * @note En este caso, no hemos incluido el dato que nos dan, ya que hablamos de nombres PREVIOS.
+         * @note Si se quiere incluir dicho nombre, hay que cambiar el for para que se detenga al final, y un break después del insert si it == it_find
          */
-        Guia_Tlf previos(const string & nombre, const string & tlf){
+        Guia_Tlf previos(const string & nombre, const string & tlf) const{
             Guia_Tlf res;
-            it_find = datos.find(nombre);
+            auto it_find = datos.find(nombre);
             
             if(it_find != datos.end() && it_find->second == tlf){
 
@@ -170,16 +171,15 @@ class Guia_Tlf{
          * @param g Guía a intersecar con la guía original (this).
          * @return Nueva guía resultado de la intersección.
          */
-        Guia_Tlf inter(const Guia_Tlf & g){
+        Guia_Tlf inter(const Guia_Tlf & g) const{
             Guia_Tlf res;
 
             for(auto itG = g.datos.begin(); itG != g.datos.end(); ++itG){
                 
-                for(auto it = datos.begin(); it != datos.end(); ++it){
-                    
-                    if(it->first == itG->first && it->second == itG->second){
-                        res.insert(it->first, it->second);
-                    }
+                auto it = datos.find(itG->first);
+
+                if(it != datos.end() && it->second == itG->second){
+                    res.insert(it->first, it->second);
                 }
             }
 
@@ -195,7 +195,7 @@ class Guia_Tlf{
             auto it_find = datos.find(nombre);
 
             if(it_find != datos.end()){
-                it->second = newtlf;
+                it_find->second = newtlf;
             }
         }
 
@@ -205,7 +205,7 @@ class Guia_Tlf{
          * @return Nueva guía con los nombres que comienzan por c.
          * @note Recordar que la guía está ordenada por orden alfabético.
          */
-        Guia_Tlf filtro(const string & c){
+        Guia_Tlf filtro(const string & c) const{
             Guia_Tlf res;
 
             for(auto it = datos.begin(); it != datos.end(); ++it){
@@ -231,7 +231,7 @@ class Guia_Tlf{
          * @param g Guía de teléfonos que se escribe.
          * @return Flujo de salida.
          */
-        friend ostream & operator<<(ostream & os, Guia_Tlf & g){
+        friend ostream & operator<<(ostream & os, const Guia_Tlf & g){
             for(auto it = g.datos.begin(); it != g.datos.end(); ++it){
 
                 os << it->first << ": " << it->second << endl;
