@@ -28,7 +28,6 @@ void Diccionario<T,U>::Copiar(const Diccionario<T,U> &D) {
 }
 
 
-
 /**
  * @brief Constructor de copia
  * @pre El diccionario a copiar debe estar inicializado
@@ -105,7 +104,7 @@ bool Diccionario<T, U>::Esta_Clave(const T &p, typename Diccionario<T,U>::iterat
  * @post El diccionario se actualiza con el nuevo registro, manteniendo el orden.
  */
 template <class T, class U>
-void Diccionario<T, U>::Insertar(const T& clave, const list<U> &info){
+void Diccionario<T, U>::Insertar(const T& clave, const std::list<U> &info){
 
     iterator it;
 
@@ -134,7 +133,7 @@ void Diccionario<T,U>::AddSignificado_Palabra(const U& s, const T& p) {
         }
     }
     else { //Si no existe la clave, la inserta.
-        list<U> nueva_info;
+        std::list<U> nueva_info;
         nueva_info.push_back(s);
         Insertar(p, nueva_info);
     }
@@ -146,14 +145,14 @@ void Diccionario<T,U>::AddSignificado_Palabra(const U& s, const T& p) {
  * @return Si lo encuentra, devuelve info_asoci. Si no lo encuentra, devuelve una lista vacía.
  */
 template <class T, class U>
-list<U> Diccionario<T,U>::getInfo_Asoc(const T & p){
+std::list<U> Diccionario<T,U>::getInfo_Asoc(const T & p){
     iterator it;
 
     if(Esta_Clave(p,it)){
         return it->info_asoci;
     }
     
-    return list<U>();
+    return std::list<U>();
 }
 
 /**

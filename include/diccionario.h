@@ -4,11 +4,6 @@
 
 #include <list>
 
-
-using namespace std;
-
-
-
 /*Tipo elemento que define el diccionario. T es el tipo de dato asociado a una clave que
 no se repite (DNI p.ej.) y list<U> es una lista de datos (string p.ej) asociados a la clave
 de tipo T. El diccionario está ordenado de menor a mayor clave.
@@ -17,7 +12,7 @@ de tipo T. El diccionario está ordenado de menor a mayor clave.
 template <class T, class U>
 struct data {
     T clave;
-    list<U> info_asoci;
+    std::list<U> info_asoci;
 };
 
 
@@ -26,7 +21,7 @@ struct data {
 un funtor.
  */
 template <class T, class U>
-bool operator<(const data<T, U> &d1, const data <T, U>&d2) {
+bool operator<(const data<T, U> &d1, const data<T, U>&d2) {
     if (d1.clave < d2.clave)
         return true;
     return false;
@@ -38,7 +33,7 @@ template <class T, class U>
 class Diccionario {
 private:
 
-    list<data<T, U> > datos;
+    std::list<data<T, U> > datos;
 
     /**
      * @brief Copia un diccionario en otro.
@@ -89,7 +84,7 @@ public:
      */
     class iterator{
         private:
-            typename list<data<T,U> >::iterator it;
+            typename std::list<data<T,U> >::iterator it;
             friend class Diccionario<T,U>; //friend para que pueda acceder al iterador desde la clase Diccionario
         public:
             
@@ -144,7 +139,7 @@ public:
      */
     class const_iterator{
         private:
-            typename list<data<T,U> >::const_iterator it;
+            typename std::list<data<T,U> >::const_iterator it;
             friend class Diccionario<T,U>; //friend para que pueda acceder al iterador desde la clase Diccionario
         
         public:
@@ -208,7 +203,7 @@ public:
      * @param info Información asociada a la clave que se inserta junto con la clave.
      * @post El diccionario se actualiza con el nuevo registro, manteniendo el orden.
      */
-    void Insertar(const T& clave, const list<U> &info);
+    void Insertar(const T& clave, const std::list<U> &info);
 
 
     /**
@@ -224,7 +219,7 @@ public:
      * @param p Clave a buscar en el Diccionario.
      * @return Si lo encuentra, devuelve info_asoci. Si no lo encuentra, devuelve una lista vacía.
      */
-    list<U> getInfo_Asoc(const T & p);
+    std::list<U> getInfo_Asoc(const T & p);
 
     /**
      * @brief Devuelve el tamaño del Diccionario.
