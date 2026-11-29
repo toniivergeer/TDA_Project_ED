@@ -1,0 +1,13 @@
+/**
+* @page diccionario Rep del TDA Diccionario
+*
+* @section invDiccionario Invariante de la representación
+*
+* No existen dos elementos de la lista que tengan la misma palabra.
+* Todos los elementos almacenan una palabra con una información asociada.
+*
+* @section faDiccionario Función de abstracción
+*
+* Un objeto válido de Diccionario representa un conjunto de palabras con
+* sus significados asociados.
+*/

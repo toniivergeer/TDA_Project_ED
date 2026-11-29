@@ -1,0 +1,13 @@
+/**
+* @page dictionary Rep del TDA Dictionary
+*
+* @section invDictionary Invariante de la representación
+*
+* Al ser un set, no existirán claves repetidas.
+* Sus elementos están ordenados por el criterio de ordenación por defecto.
+*
+* @section faDiccionario Función de abstracción
+*
+* Un objeto válido de Dictionary representa un conjunto de palabras únicas,
+* con su información asociada. Cada elemento forma una definición.
+*/

@@ -1,25 +1,28 @@
 /**
- * @ file : guiatlf.h
- * @brief: TDA guia de telefonos
- * */
+ * @file guiatlf.h
+ * @brief Declaración de la Guía de Teléfonos (map)
+ * @author José Luis Martín García
+ * @author Fernando Molina Ríos
+ * @author Toni Verger Vallespir
+ * @date Noviembre 29, 2026
+ * @note La IA nos ha ayudado a identificar faltas en las declaraciones, fallos
+ * de ortografía y consejos sobre mejores redacciones. La implementación de la
+ * documentación ha sido realizada por los autores y no se ha confiado a la IA.
+ */
 
 #ifndef _GUIA_TLF_H
 #define _GUIA_TLF_H
 #include <map>
 #include <iostream>
 #include <string>
+
 using namespace std;
-
-
 
 
 /**
   *  @brief T.D.A. Guia_Tlf
   *
-  * Una instancia @e c del tipo de datos abstracto @c Guia_Tlf es un objeto
-  * formado por una colección de pares {(e11,e21),(e12,e22),(e13,e23),...,(e1n-1,e2n-1)}
-  * ordenados por la el primer elemento del par denominado clave o key. No existen
-  * elementos repetidos.
+  * 
   *
   *
   * Un ejemplo de su uso:
@@ -28,22 +31,16 @@ using namespace std;
   * @author Rosa Rodríguez
   * @date Marzo 2012
   */
-
+/**
+ * @class Guia_Tlf
+ * @brief TDA Guia_Tlf (map)
+ * @details Una instancia @e c del tipo de datos abstracto @c Guia_Tlf es un objeto
+  * formado por una colección de pares {(e11,e21),(e12,e22),(e13,e23),...,(e1n-1,e2n-1)}
+  * ordenados por la el primer elemento del par denominado clave o key. No existen
+  * elementos repetidos.
+ */
 class Guia_Tlf{
-  /**
-  * @page repGuia_Tlf Rep del TDA Guia_Tlf
-  *
-  * @section invGuia_Tlf Invariante de la representación
-  *
-  * El invariante es \e para todo \e i y \e j tal que i<j entonces \e e1i y e1j son distintos
-  *
-  * @section faGuia_Tlf Función de abstracción
-  *
-  * Un objeto válido @e rep del TDA Guia_Tlf representa al valor
-  *
-  * {(rep.begin().first,rep.begin().second),(rep.begin()+1.first,rep.begin()+1.second),....,(rep.begin()+n-1.first,rep.begin()+n-1.second)}
-  *
-  */
+
 private:
 	// Aprovechamos el constructor por defecto de map.
   // Si admitimos nombres repetidos, usaríamos multimap.

@@ -1,3 +1,15 @@
+/**
+ * @file guiatlf.cpp
+ * @brief Implementación de la Guía de Teléfonos (map)
+ * @author José Luis Martín García
+ * @author Fernando Molina Ríos
+ * @author Toni Verger Vallespir
+ * @date Noviembre 29, 2026
+ * @note Están especificadas las partes en las que hemos necesitado estrictamente
+ * consejos de la Inteligencia Artifical para resolver algunos métodos. La implementación
+ * ha sido realizada por los autores y no se ha confiado a la IA.
+ */
+
 #include "guiatlf.h"
 
 /**

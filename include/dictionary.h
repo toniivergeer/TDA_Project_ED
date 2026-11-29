@@ -4,6 +4,7 @@
  * @author José Luis Martín García
  * @author Fernando Molina Ríos
  * @author Toni Verger Vallespir
+ * @date Noviembre 29, 2026
  * @note La IA nos ha ayudado a identificar faltas en las declaraciones, fallos
  * de ortografía y consejos sobre mejores redacciones. La implementación de la
  * documentación ha sido realizada por los autores y no se ha confiado a la IA.
