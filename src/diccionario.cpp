@@ -10,7 +10,7 @@
  * ha sido realizada por los autores y no se ha confiado a la IA.
  */
 
-#include "diccionario.h"
+
 #include <algorithm>
 
 
@@ -21,13 +21,13 @@ Diccionario<T,U>::Diccionario() {
 
 template <class T, class U>
 void Diccionario<T,U>::VaciarDiccionario() {
-    datos.clear();
+    datos_.clear();
 }
 
 
 template <class T, class U>
 void Diccionario<T,U>::Copiar(const Diccionario<T,U> &D) {
-    datos = D.datos;
+    datos_ = D.datos_;
 }
 
 
@@ -55,9 +55,9 @@ Diccionario<T,U>& Diccionario<T,U>::operator=(const Diccionario<T, U> &D){
 
 
 template <class T, class U>
-bool Diccionario<T, U>::Esta_Clave(const T &p, typename Diccionario<T,U>::iterator &it_out){
+bool Diccionario<T,U>::Esta_Clave(const T &p, typename Diccionario<T,U>::iterator &it_out){
     
-    for(auto it = datos.begin(); it != datos.end(); ++it){
+    for(auto it = datos_.begin(); it != datos_.end(); ++it){
         
         if(it->clave == p){ //si encontramos la clave, devolvemos true y el iterador.
             it_out.it = it;
@@ -74,7 +74,7 @@ bool Diccionario<T, U>::Esta_Clave(const T &p, typename Diccionario<T,U>::iterat
             return false;
         }
     }
-    it_out.it = datos.end(); //si no lo encuentra, apunta a end().
+    it_out.it = datos_.end(); //si no lo encuentra, apunta a end().
     return false;
 }
 
@@ -85,11 +85,11 @@ void Diccionario<T, U>::Insertar(const T& clave, const std::list<U> &info){
     iterator it;
 
     if(!Esta_Clave(clave, it)){
-        data<T,U> nuevo;
+        datos_<T,U> nuevo;
         nuevo.clave = clave;
         nuevo.info_asoci = info;
 
-        datos.insert(it.it, nuevo);
+        datos_.insert(it.it, nuevo);
     }
 }
 
@@ -125,7 +125,7 @@ std::list<U> Diccionario<T,U>::getInfo_Asoc(const T & p){
 
 template <class T, class U>
 int Diccionario<T,U>::size() const{
-    return datos.size();
+    return datos_.size();
 }
 
 
@@ -134,7 +134,7 @@ bool Diccionario<T,U>::Borrar(const T & c){
     iterator it;
     
     if(Esta_Clave(c,it)){
-        datos.erase(it.it); //Usamos el iterador interno de list.
+        datos_.erase(it.it); //Usamos el iterador interno de list.
         return true;
     }
     
@@ -146,7 +146,7 @@ template <class T, class U>
 Diccionario<T,U> Diccionario<T,U>::union_diccionarios(const Diccionario<T,U>& D) const{
     Diccionario<T,U> res(*this);
 
-    for (auto itD = D.datos.begin(); itD != D.datos.end(); ++itD) {
+    for (auto itD = D.datos_.begin(); itD != D.datos_.end(); ++itD) {
 
         for (auto i = itD->info_asoc.begin(); i != itD->info_asoc.end(); ++i) {
             res.AddSignificado_Palabra(*i, itD->clave); // Este método ya hace las comprobaciones necesarias.
@@ -161,7 +161,7 @@ template <class T, class U>
 Diccionario<T,U> Diccionario<T,U>::diferencia(const Diccionario &D) const{
     Diccionario<T,U> res(*this);
     
-    for (auto itD = D.datos.begin(); itD != D.datos.end(); ++itD){
+    for (auto itD = D.datos_.begin(); itD != D.datos_.end(); ++itD){
         res.Borrar(itD->clave); //Borrar ya comprueba si existe la clave. 
     }
 
@@ -174,7 +174,7 @@ template <class T, class U>
 Diccionario<T,U> Diccionario<T,U>::interseccion(const Diccionario & D){
     Diccionario<T,U> res;
 
-    for (auto itD = D.datos.begin(); itD != D.datos.end(); itD++){
+    for (auto itD = D.datos_.begin(); itD != D.datos_.end(); itD++){
         iterator it_insert;
 
         if(Esta_Clave(itD->clave, it_insert)){
@@ -190,7 +190,7 @@ template <class T, class U>
 Diccionario<T,U> Diccionario<T,U>::Devolver_rango(const T &i, const T & f) const{
     Diccionario<T,U> dic_result;
     
-    for(auto it = datos.begin(); it != datos.end(); it++){
+    for(auto it = datos_.begin(); it != datos_.end(); it++){
         
         if(it->clave >= i && it->clave < f){ //comprobamos que se encuentre dentro de [i,f)
             dic_result.Insertar(it->clave, it->info_asoci);
@@ -206,7 +206,7 @@ Diccionario<T,U> Diccionario<T,U>::Devolver_rango(const T &i, const T & f) const
 template <class T, class U>
 typename Diccionario<T,U>::iterator Diccionario<T,U>::begin(){
     iterator i;
-    i.it = datos.begin();
+    i.it = datos_.begin();
     return i;
 }
 
@@ -214,7 +214,7 @@ typename Diccionario<T,U>::iterator Diccionario<T,U>::begin(){
 template <class T, class U>
 typename Diccionario<T,U>::iterator Diccionario<T,U>::end(){
     iterator i;
-    i.it = datos.end();
+    i.it = datos_.end();
     return i;
 }
 
@@ -222,7 +222,7 @@ typename Diccionario<T,U>::iterator Diccionario<T,U>::end(){
 template <class T, class U>
 typename Diccionario<T,U>::const_iterator Diccionario<T,U>::begin() const{
     const_iterator i_const;
-    i_const.it = datos.cbegin(); //usamos el begin constante (cbegin)
+    i_const.it = datos_.cbegin(); //usamos el begin constante (cbegin)
     return i_const;
 }
 
@@ -230,6 +230,6 @@ typename Diccionario<T,U>::const_iterator Diccionario<T,U>::begin() const{
 template <class T, class U>
 typename Diccionario<T,U>::const_iterator Diccionario<T,U>::end() const{
     const_iterator i_const;
-    i_const.it = datos.cend(); //usamos el end constante (cend)
+    i_const.it = datos_.cend(); //usamos el end constante (cend)
     return i_const;
 }

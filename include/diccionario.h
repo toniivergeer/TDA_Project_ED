@@ -13,7 +13,7 @@
 #ifndef DICCIONARIO_H
 #define DICCIONARIO_H
 
-#include "../src/diccionario.cpp"
+
 #include <list>
 
 
@@ -24,7 +24,7 @@
  * @note La Inteligencia Artifical nos ha ayudado a entender que los parámetros de template se declaran con 'tparam'.
  */
 template <class T, class U>
-struct data {
+struct datos {
     T clave;
     std::list<U> info_asoci;
 };
@@ -39,7 +39,7 @@ struct data {
  * @return True si la clave d1 es menor que la de d2.
  */
 template <class T, class U>
-bool operator<(const data<T, U> &d1, const data<T, U>&d2) {
+bool operator<(const datos<T, U> &d1, const datos<T, U>&d2) {
     if (d1.clave < d2.clave)
         return true;
     return false;
@@ -58,7 +58,7 @@ template <class T, class U>
 class Diccionario {
 private:
 
-    std::list<data<T, U> > datos;
+    std::list<datos<T, U> > datos_;
 
     /**
      * @brief Copia un diccionario en otro.
@@ -110,15 +110,20 @@ public:
      */
     class iterator{
         private:
-            typename std::list<data<T,U> >::iterator it;
+            typename std::list<datos<T,U> >::iterator it;
             friend class Diccionario<T,U>; //friend para que pueda acceder al iterador desde la clase Diccionario
         public:
-            
+                
+            /**
+            * @brief Constructor por defecto.
+            */
+            iterator(){};
+
             /**
              * @brief Operador de desreferenciación.
              * @return Referencia al elemento que apunta el iterador.
              */
-            data<T,U>& operator*() {
+            datos<T,U>& operator*() {
                 return *it;
             }
 
@@ -130,12 +135,12 @@ public:
                 ++it;
                 return *this;
             }
-
+            
             /**
              * @brief Operador de acceso a miembros.
              * @return Puntero al elemento que apunta el iterador.
              */
-            data<T,U>* operator->() {
+            datos<T,U>* operator->() {
                 return &(*it);
             }
 
@@ -147,6 +152,8 @@ public:
             bool operator!=(const iterator &other) const {
                 return it != other.it;
             }
+
+            iterator& operator=(const iterator& otro) = default;
 
             /**
              * @brief Operador de comparación de igualdad.
@@ -166,16 +173,25 @@ public:
      */
     class const_iterator{
         private:
-            typename std::list<data<T,U> >::const_iterator it;
+            typename std::list<datos<T,U> >::const_iterator it;
             friend class Diccionario<T,U>; //friend para que pueda acceder al iterador desde la clase Diccionario
         
         public:
             
+            const_iterator() = default;
+
+            const_iterator(const const_iterator&) = default;
+
+            const_iterator& operator=(const const_iterator& otro) {
+                it = otro.it;
+                return *this;
+            }
+
             /**
              * @brief Operador de desreferenciación constante.
              * @return Referencia constante al elemento que apunta el iterador.
              */
-            const data<T,U>& operator*() const{
+            const datos<T,U>& operator*() const{
                 return *it;
             }
 
@@ -192,7 +208,7 @@ public:
              * @brief Operador de acceso a miembros constante.
              * @return Puntero constanteal elemento que apunta el iterador.
              */
-            const data<T,U>* operator->() const{
+            const datos<T,U>* operator->() const{
                 return &(*it);
             }
 
@@ -204,6 +220,7 @@ public:
             bool operator!=(const const_iterator &other) const {
                 return it != other.it;
             }
+
 
             /**
              * @brief Operador de comparación de igualdad constante.
@@ -258,7 +275,7 @@ public:
 
 
     /**
-     * @brief Borra un data del diccionario por su clave
+     * @brief Borra un datos del diccionario por su clave
      * @param c es la clave cuyo elemento queremos borrar.
      * @return Devuelve true si se ha borrado el elemento, false si no
      */
@@ -324,5 +341,5 @@ public:
     const_iterator end() const;
 
 };
-
+#include "../src/diccionario.cpp"
 #endif
