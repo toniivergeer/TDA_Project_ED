@@ -13,6 +13,7 @@
 #ifndef DICCIONARIO_H
 #define DICCIONARIO_H
 
+#include "../src/diccionario.cpp"
 #include <list>
 
 
