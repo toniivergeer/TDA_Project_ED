@@ -18,9 +18,12 @@ using namespace std;
 
 /**
  * @brief Muestra las palabras de una longitud determinada en un Dictionary.
- * @param argv[1] Fichero con las palabras
- * @param argv[2] Longitud
- */
+ * @param argc Número de argumentos
+ * @param argv Array de argumentos:
+ *              - argv[0]: nombre del programa.
+ *              - argv[1]: Fichero con las palabras.
+ *              - argv[2]: Longitud
+*/
 int main(int argc, char* argv[]){
     if(argc != 3){
         cerr << "Uso: " << argv[0] << " <diccionario> <longitud> " << endl;

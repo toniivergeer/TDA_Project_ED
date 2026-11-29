@@ -15,9 +15,12 @@ using namespace std;
 
 /**
  * @brief Muestra la unión de dos Dictionary.
- * @param argv[1] es el fichero con las palabras del primer Dictionary.
- * @param argv[2] es el fichero con las palabras del segundo Dictionary.
- */
+ * @param argc Número de argumentos
+ * @param argv Array de argumentos:
+ *              - argv[0]: nombre del programa.
+ *              - argv[1]: fichero con las palabras del primer Dictionary.
+ *              - argv[2]: fichero con las palabras del segundo Dictionary.
+*/
 int main(int argc, char* argv[]){
     if(argc != 3){
         cerr << "Uso: " << argv[0] << " <diccionario1> <diccionario2>" << endl;

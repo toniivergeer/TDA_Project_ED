@@ -15,9 +15,12 @@ using namespace std;
 
 /**
  * @brief Cuenta las apariciones de un caracter en un diccionario
- * @param argv[1] es el fichero con las palabras.
- * @param argv[2] es el caracter a contar.
- */
+ * @param argc Número de argumentos
+ * @param argv Array de argumentos:
+ *              - argv[0]: nombre del programa.
+ *              - argv[1]: fichero con las palabras.
+ *              - argv[2]: caracter a contar.
+*/
 int main(int argc, char* argv[]){
     if(argc != 3){
         cerr << "Uso: " << argv[0] << " <diccionario> <caracter>" << endl;
