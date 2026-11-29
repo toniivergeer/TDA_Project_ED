@@ -1,5 +1,18 @@
+/**
+ * @file usodiccionario.cpp
+ * @brief Prueba de la clase Diccionario.
+ * @author José Luis Martín García
+ * @author Fernando Molina Ríos
+ * @author Toni Verger Vallespir
+ * @date Noviembre 29, 2026
+ */
 #include <iostream>
+#include <list>
+#include <string>
 #include "diccionario.h"
+
+
+using namespace std;
 
 
 
@@ -10,7 +23,7 @@ ostream & operator<<(ostream & os, const Diccionario<string,string> & D){
 	  
 	  Diccionario<string,string>::const_iterator it;
 	  
-	  for (it=D.cbegin(); it!=D.cend(); ++it){
+	  for (it=D.begin(); it!=D.end(); ++it){
 	  
 		    list<string>::const_iterator it_s;
 		    
@@ -32,7 +45,6 @@ ostream & operator<<(ostream & os, const Diccionario<string,string> & D){
 */
 
 istream & operator >>(istream & is,Diccionario<string,string> &D){
-          typename list<data<string, string> >::iterator useless;
 	  int np;
 	  is>>np;
 	  is.ignore();//quitamos \n
@@ -53,7 +65,7 @@ istream & operator >>(istream & is,Diccionario<string,string> &D){
 			      // cout<<"Significado leido "<<s<<endl;
 			      laux.insert(laux.end(),s);
 		    }
-		    Daux.Insertar(clave,laux,useless);		      
+		    Daux.Insertar(clave,laux);     
 		    
 	  }
 	  D=Daux;
@@ -90,7 +102,7 @@ int main(){
 	cin >> D2;
 	cout << D2;
 	
-	Union = D1.union_d(D2);
+	Union = D1.union_diccionarios(D2);
 	
 	cout << "La union de D1 y D2 es: " << endl;
 	cout << Union;
@@ -129,3 +141,4 @@ int main(){
 		EscribeSigni(l);
 	*/
 }
+
