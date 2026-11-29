@@ -45,8 +45,10 @@ class Guia_Tlf{
   *
   */
 private:
-	map<string,string> datos; //si admites que haya nombres repetidos tendrías que usar un
-					     //multimap
+	// Aprovechamos el constructor por defecto de map.
+  // Si admitimos nombres repetidos, usaríamos multimap.
+  // Las claves se ordenan por orden lexicográfico (parecido al alfabético). En orden ascendente.
+	map<string,string> datos;
 
 public:
 
@@ -63,7 +65,7 @@ string & operator[](const string &nombre);
    * @param nombre Nombre del elemento a acceder.
    * @return Valor asociado al nombre (teléfono).
    */
-string  gettelefono(const string & nombre);
+string  gettelefono(const string & nombre) const;
 
   /**
   @brief Insert un nuevo telefono
@@ -72,7 +74,7 @@ string  gettelefono(const string & nombre);
   @return : un pair donde first apunta al nuevo elemento insertado y bool es true si se ha ins
   insertado el nuevo tlf o false en caso contrario
   */
-pair<map<string,string>::iterator,bool>  insert(string nombre, string tlf);
+pair<map<string,string>::iterator,bool> insert(const string & nombre, const string & tlf);
 
   /**
   @brief Insert un nuevo telefono
@@ -101,7 +103,9 @@ void borrar(const string &nombre,const string &tlf);
   @brief  Numero de telefonos
   @return el numero de telefonos asociados
   */
-int size()const{return datos.size();}
+int size()const{
+  return datos.size();
+}
 
   /**
   @brief Contabiliza cuantos telefonos tenemos asociados a un nombre
@@ -109,26 +113,30 @@ int size()const{return datos.size();}
   @return numero de telefonos asociados a un nombre
   */
 //al ser un map debe de ser 0 o 1. Si fuese un multimap podríamos tener mas de uno
-unsigned int contabiliza(const string &nombre){return datos.count(nombre);}
+unsigned int contabiliza(const string &nombre) const{
+  return datos.count(nombre);
+}
 
   /**
   @brief Limpia la guia
   */
-void clear(){datos.clear();}
+void clear(){
+  datos.clear();
+}
 
   /**
   @brief Union de guias de telefonos
   @param g: guia que se une
   @return: una nueva guia resultado de unir el objeto al que apunta this y g
   */
-Guia_Tlf operator+(const Guia_Tlf & g);
+Guia_Tlf operator+(const Guia_Tlf & g) const;
 
   /**
   @brief Diferencia de guias de telefonos
   @param g: guia a restar
   @return: una nueva guia resultado de la diferencia del objeto al que apunta this y g
   */
-Guia_Tlf operator-(const Guia_Tlf & g);
+Guia_Tlf operator-(const Guia_Tlf & g) const;
 
   /**
   @brief  Obtiene una guia con los nombre previos a uno dado
@@ -136,14 +144,14 @@ Guia_Tlf operator-(const Guia_Tlf & g);
   @param tlf: telefono asociado a nombre
   @return nueva guia sin nombres mayores que \a  nombre
   */
-Guia_Tlf previos(const string &nombre,const string &tlf);
+Guia_Tlf previos(const string &nombre,const string &tlf) const;
 
   /**
   @brief Interseccion de guias de telefonos
   @param g  guia a hacer la interseccion con la guia apuntada por this
   @return: una nueva guia resultado de la interseccion del objeto al que apunta this y g
   */
-Guia_Tlf inter(const Guia_Tlf & g);
+Guia_Tlf inter(const Guia_Tlf & g) const;
 
   /**
   @brief Modificamos el telefono asociado a un nombre
@@ -158,7 +166,7 @@ void modi(const string &nombre, const string &newtlf);
   @param c string con el comienzo de los nombres
   @return: una nueva guia con los nombres que comienzan por c
   */
-Guia_Tlf filtro(const string & c);
+Guia_Tlf filtro(const string & c) const;
 
   /**
   @brief Escritura de la guia de telefonos
@@ -166,7 +174,7 @@ Guia_Tlf filtro(const string & c);
   @param g: guia de telefonos que se escribe
   @return el flujo de salida
   */
-friend ostream & operator<<(ostream & os, Guia_Tlf & g);
+friend ostream & operator<<(ostream & os, const Guia_Tlf & g);
 
   /**
   @brief Lectura de  la guia de telefonos
@@ -176,14 +184,65 @@ friend ostream & operator<<(ostream & os, Guia_Tlf & g);
   */
 friend istream & operator>>(istream & is, Guia_Tlf & g);
 
-  /**
-  * @brief clase para iterar sobre la guia
-  * */
+/**
+ * @brief Iterador para la clase Map.
+ * @details Permite recorrer los elementos de la Guía de teléfonos.
+ */
 class iterator{
-   private:
+    private:
+        typename map<string,string>::iterator it;
+        friend class Guia_Tlf; //friend para que pueda acceder al iterador desde la clase Guia_Tlf
+    public:
+        
+				/**
+				 * @brief Constructor por defecto
+				 */
+				iterator(){}
 
-   public:
-};
+				/**
+         * @brief Operador de desreferenciación.
+         * @return Referencia al elemento que apunta el iterador.
+         */
+        pair<const string,string>& operator*() {
+            return *it;
+        }
+
+        /**
+         * @brief Operación de incremento.
+         * @return Referencia al iterador (ya incrementado).
+         */
+        iterator& operator++() {
+            ++it;
+            return *this;
+        }
+
+          /**
+         * @brief Operador de acceso a miembros.
+         * @return Puntero al elemento que apunta el iterador.
+         */
+        pair<const string,string>* operator->() {
+            return &(*it);
+        }
+
+        /**
+         * @brief Operador de comparación de desigualdad.
+         * @param other iterador a comparar. 
+         * @return true si los iteradores apuntan a elementos diferentes, false en caso contrario.
+         */
+        bool operator!=(const iterator &other) const {
+            return it != other.it;
+        }
+
+        /**
+         * @brief Operador de comparación de igualdad.
+         * @param other iterador a comparar.
+         * @return true si los iteradores apuntan a elementos iguales, false en caso contrario.
+         */
+        bool operator==(const iterator &other) const {
+            return it == other.it;
+        }
+
+  };
 
   /**
   * @brief Inicializa un iterator al comienzo de la guia
