@@ -12,21 +12,12 @@
 
 #include "guiatlf.h"
 
-/**
- * @brief Acceso a elemento. Operator[]
- * @param nombre Nombre del elemento a acceder.
- * @return valor asociado al nombre (teléfono).
- * @note Si fuese multimap no podríamos usar [], y deberíamos devolver un objeto con todos los tlf asociados.
- */
+
 string & Guia_Tlf::operator[](const string & nombre){
     return datos[nombre];
 }
 
-/**
- * @brief Consultor del teléfono a partir del nombre.
- * @param nombre Nombre del elemento a acceder.
- * @return Valor asociado al nombre (teléfono).
- */
+
 string Guia_Tlf::gettelefono(const string & nombre) const{
     auto it = datos.find(nombre);
 
@@ -37,42 +28,24 @@ string Guia_Tlf::gettelefono(const string & nombre) const{
     }
 }
 
-/**
- * @brief Inserta un nuevo teléfono.
- * @param nombre Nombre (clave) para el nuevo teléfono (valor asociado).
- * @param tlf Teléfono asociado a \a nombre
- * @return Un pair: first es un it que apunta al nuevo elemento de map. Second es booleano (true si se ha insertado).
- */
+
 pair<map<string,string>::iterator,bool> Guia_Tlf::insert(
     const string & nombre, const string & tlf){
 
         return datos.insert(pair <string,string> (nombre,tlf));
 }
 
-/**
- * @brief Inserta un nuevo teléfono.
- * @param p Pair con el nombre (clave) y teléfono asociado.
- * @return Pair donde first apunta al nuevo elemento de map, y second bool (true si se ha insertado).
- */
+
 pair<map<string,string>::iterator,bool> Guia_Tlf::insert(pair<string,string> p){
     return datos.insert(p);
 }
 
-/**
- * @brief Borra un elemento de map.
- * @param nombre Nombre (clave) del elemento a eliminar.
- * @note En caso de que fuese un multimap, borraría todos los elementos con ese nombre.
- */
+
 void Guia_Tlf::borrar(const string & nombre){
     datos.erase(nombre);
 }
 
-/**
- * @brief Borrar un elemento de map.
- * @param nombre Nombre del elemento a eliminar.
- * @note Esta función nos permite borrar solamente aquél elem que coincida con nombre y tlf.
- * @note Con map siempre hay uno, con multimap puede haber más de uno.
- */
+
 void Guia_Tlf::borrar(const string & nombre, const string & tlf){
     auto it = datos.find(nombre);
 
@@ -81,11 +54,7 @@ void Guia_Tlf::borrar(const string & nombre, const string & tlf){
     }
 }
 
-/**
- * @brief Unión de guías de teléfonos.
- * @param g Guía que se une a la original.
- * @return Nueva guía resultado de unir el objeto al que apunta this y g
- */
+
 Guia_Tlf Guia_Tlf::operator+(const Guia_Tlf & g) const{
     Guia_Tlf res(*this);
     for(auto it = g.datos.begin(); it != g.datos.end(); ++it){
@@ -95,11 +64,7 @@ Guia_Tlf Guia_Tlf::operator+(const Guia_Tlf & g) const{
     return res;
 }
 
-/**
- * @brief Diferencia de guías de teléfonos.
- * @param g Guía a restar.
- * @return Nueva guía resultado de la diferencia del objeto al que apunta y this.
- */
+
 Guia_Tlf Guia_Tlf::operator-(const Guia_Tlf & g) const{
     Guia_Tlf res(*this);
     
@@ -114,14 +79,7 @@ Guia_Tlf Guia_Tlf::operator-(const Guia_Tlf & g) const{
     return res;
 }
 
-/**
- * @brief Obtiene una guía con los nombres previos a uno dado.
- * @param nombre Nombre delimitador.
- * @param tlf Teléfono asociado a \a nombre.
- * @return Nueva guía sin nombres mayores que \a nombre 
- * @note En este caso, no hemos incluido el dato que nos dan, ya que hablamos de nombres PREVIOS.
- * @note Si se quiere incluir dicho nombre, hay que cambiar el for para que se detenga al final, y un break después del insert si it == it_find
- */
+
 Guia_Tlf Guia_Tlf::previos(const string & nombre, const string & tlf) const{
     Guia_Tlf res;
     auto it_find = datos.find(nombre);
@@ -159,11 +117,7 @@ Guia_Tlf Guia_Tlf::inter(const Guia_Tlf & g) const{
     return res;
 }
 
-/**
- * @brief Modificamos el teléfono asociado a un nombre.
- * @param nombre Nombre al que le vamos a cambiar el teléfono.
- * @param newtlf Nuevo teléfono para \a nombre
- */
+
 void Guia_Tlf::modi(const string & nombre, const string & newtlf){
     auto it_find = datos.find(nombre);
 
@@ -172,12 +126,7 @@ void Guia_Tlf::modi(const string & nombre, const string & newtlf){
     }
 }
 
-/**
- * @brief Obtiene una guía con los nombres que comiencen por un string.
- * @param c String con el comienz de los nombres.
- * @return Nueva guía con los nombres que comienzan por c.
- * @note Recordar que la guía está ordenada por orden alfabético.
- */
+
 Guia_Tlf Guia_Tlf::filtro(const string & c) const{
     Guia_Tlf res;
 
@@ -214,13 +163,7 @@ ostream & operator<<(ostream & os, const Guia_Tlf & g){
     return os;
 }
 
-/**
- * @brief Lectura de la guía de teléfonos.
- * @param is Flujo de entrada. Es MODIFICADO.
- * @param g Guía de teléfonos. Es MODIFICADO.
- * @return Flujo de entrada.
- * @note Como es un método friend, no hay que ponerle Guia_Tlf::<nombre_metodo>
- */
+
 istream & operator>>(istream & is, Guia_Tlf & g){
     string nombre, tlf;
 
