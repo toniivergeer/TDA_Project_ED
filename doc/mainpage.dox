@@ -1,0 +1,26 @@
+/**
+ * @mainpage Práctica de Estructuras de Datos
+ *
+ * @section intro Introducción
+ *
+ * Práctica de contenedores TDA lineales y no lineales
+ * de la asignatura Estructuras de Datos.
+ *
+ * @section diccionario Diccionario basado en list
+ *
+ * Implementación del TDA Diccionario mediante el
+ * contenedor list de la STL. Permite almacenar claves
+ * y listas de información asociada.
+ *
+ * @section dictionary Diccionario basado en set
+ *
+ * Implementación del TDA Dictionary mediante el
+ * contenedor set de la STL. Almacena palabras
+ * ordenadas y sin repeticiones.
+ *
+ * @section guia Guía de teléfonos basada en map
+ *
+ * Implementación del TDA Guia_Tlf mediante el
+ * contenedor map de la STL. Almacena nombres y
+ * sus teléfonos asociados.
+ */

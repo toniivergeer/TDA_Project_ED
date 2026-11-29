@@ -1,14 +1,22 @@
-
+/**
+ * @file diccionario.h
+ * @brief Declaración del TDA diccionario (list).
+ * @author José Luis Martín García
+ * @author Fernando Molina Ríos
+ * @author Toni Verger Vallespir
+ */
 #ifndef DICCIONARIO_H
 #define DICCIONARIO_H
 
 #include <list>
 
-/*Tipo elemento que define el diccionario. T es el tipo de dato asociado a una clave que
-no se repite (DNI p.ej.) y list<U> es una lista de datos (string p.ej) asociados a la clave
-de tipo T. El diccionario está ordenado de menor a mayor clave.
- */
 
+/**
+ * @brief Tipo de dato que almacena una clave y su info asociada.
+ * @tparam T tipo de la clave.
+ * @tparam U Tipo de la información asociada.
+ * @note La Inteligencia Artifical nos ha ayudado a entender que los parámetros de template se declaran con 'tparam'.
+ */
 template <class T, class U>
 struct data {
     T clave;
@@ -17,8 +25,12 @@ struct data {
 
 
 
-/*Comparador de datos. Ordena 2 registros de acuerdo a la clave de tipo T. Puede usarse como
-un funtor.
+/**
+ * @brief Comparador de datos.
+ * @details Ordena 2 registros de acuerdo a la clave de tipo T. Puede usarse como un funtor.
+ * @param d1 Primer dato.
+ * @param d2 Segundo dato.
+ * @return True si la clave d1 es menor que la de d2.
  */
 template <class T, class U>
 bool operator<(const data<T, U> &d1, const data<T, U>&d2) {
@@ -28,7 +40,14 @@ bool operator<(const data<T, U> &d1, const data<T, U>&d2) {
 
 }
 
-
+/**
+ * @class Diccionario
+ * @brief TDA diccionario (list)
+ * @details Almacena claves y su información asociada (list),
+ * sin claves repetidas y ordenadas.
+ * @tparam T tipo de las claves.
+ * @tparam U tipo de la info. asociada.
+ */
 template <class T, class U>
 class Diccionario {
 private:
@@ -192,7 +211,7 @@ public:
      * @brief Busca la clave p en el diccionario.
      * @param p Clave a buscar.
      * @param it_out Iterador que apuntará al elemento con esa clave si se encuentra, o a la posición donde debería estar si no se encuentra.
-     * @pre La clase de la clave p tiene que tener ya implementado el operator>().
+     * @pre El tipo T tiene que tener ya implementado el operator>().
      * @return true si la clave se encuentra, false en caso contrario.
      */
     bool Esta_Clave(const T &p, typename Diccionario<T,U>::iterator &it_out);
@@ -208,8 +227,10 @@ public:
 
     /**
      * @brief Añade una nueva informacion asocida a una clave que está en el diccionario.
+     * @param s Información que se quiere añadir.
+     * @param p Clave a la que se le asocia la información.
      * @post La nueva información se inserta al final de la lista de información.
-     * @post Si no esta la clave la inserta y añade la informacion asociada.
+     * @note Si no esta la clave la inserta y añade la informacion asociada.
      */
     void AddSignificado_Palabra(const U & s, const T &p);
 
