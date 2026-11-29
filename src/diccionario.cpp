@@ -4,6 +4,9 @@
  * @author José Luis Martín García
  * @author Fernando Molina Ríos
  * @author Toni Verger Vallespir
+ * @note Están especificadas las partes en las que hemos necesitado estrictamente
+ * consejos de la Inteligencia Artifical para resolver algunos métodos. La implementación
+ * ha sido realizada por los autores y no se ha confiado a la IA.
  */
 
 #include "diccionario.h"

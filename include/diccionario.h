@@ -4,7 +4,11 @@
  * @author José Luis Martín García
  * @author Fernando Molina Ríos
  * @author Toni Verger Vallespir
+ * @note La IA nos ha ayudado a identificar faltas en las declaraciones, fallos
+ * de ortografía y consejos sobre mejores redacciones. La implementación de la
+ * documentación ha sido realizada por los autores y no se ha confiado a la IA.
  */
+
 #ifndef DICCIONARIO_H
 #define DICCIONARIO_H
 
@@ -98,6 +102,7 @@ public:
     Diccionario<T, U> & operator=(const Diccionario<T, U> &D);
 
     /**
+     * @class iterator
      * @brief Iterador para la clase Diccionario.
      * @details Permite recorrer los elementos del diccionario.
      */
@@ -153,6 +158,7 @@ public:
     };
 
     /**
+     * @class const_iterator
      * @brief Iterador constante para la clase Diccionario.
      * @details Permite recorrer los elementos del diccionario sin modificarlos.
      */
@@ -300,10 +306,7 @@ public:
      */
     iterator begin();
 
-    /**
-     * @brief Devuelve el iterador al final del Diccionario.
-     * @return Iterador a la pos posterior del último elemento del Diccionario.
-     */
+    
     iterator end();
 
     /**
