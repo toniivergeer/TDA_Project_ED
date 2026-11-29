@@ -51,15 +51,18 @@ private:
 public:
 
   /**
-  @brief Acceso a un elemento
-  @param nombre: nombre del elemento  elemento acceder
-  @return devuelve el valor asociado a un nombre, es decir el teléfono
-  */
-  //si fuese un multimap no podriamos usar []. Ademas que deberiamos devolver p.e un vector con todos
-  // los telefonos asociados a dicho nombre
+   * @brief Acceso a elemento. Operator[]
+   * @param nombre Nombre del elemento a acceder.
+   * @return valor asociado al nombre (teléfono).
+   * @note Si fuese multimap no podríamos usar [], y deberíamos devolver un objeto con todos los tlf asociados.
+   */
 string & operator[](const string &nombre);
 
-//Otra version Con iteradores
+  /**
+   * @brief Consultor del teléfono a partir del nombre.
+   * @param nombre Nombre del elemento a acceder.
+   * @return Valor asociado al nombre (teléfono).
+   */
 string  gettelefono(const string & nombre);
 
   /**
