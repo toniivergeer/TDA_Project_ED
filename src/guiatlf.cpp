@@ -147,13 +147,7 @@ Guia_Tlf Guia_Tlf::filtro(const string & c) const{
 
 }
 
-/**
- * @brief Escritura de la guía de teléfonos.
- * @param os Flujo de salida. Es MODIFICADO.
- * @param g Guía de teléfonos que se escribe.
- * @return Flujo de salida.
- * @note Como es un método friend, no hay que ponerle Guia_Tlf::<nombre_metodo>
- */
+
 ostream & operator<<(ostream & os, const Guia_Tlf & g){
     for(auto it = g.datos.begin(); it != g.datos.end(); ++it){
 
@@ -179,20 +173,14 @@ istream & operator>>(istream & is, Guia_Tlf & g){
     return is;
 }
 
-/**
- * @brief Inicializa un iterator al comienzo de la guía.
- * @return Iterador a la pos del primer elemento del objeto de Guia_Tlf.
- */
+
 Guia_Tlf::iterator Guia_Tlf::begin(){
     iterator i;
     i.it = datos.begin();
     return i;
 }
 
-/**
- * @brief Inicializa un iterator al final de la guía.
- * @return Iterador a la pos posterior al último elemento del objeto de Guia_Tlf.
- */
+
 Guia_Tlf::iterator Guia_Tlf::end(){
     iterator i;
     i.it = datos.end();
