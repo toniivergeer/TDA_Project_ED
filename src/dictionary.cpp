@@ -57,7 +57,7 @@ vector<string> Dictionary::wordsOfLength(int length) const{
         return result;
     }
 
-    for(set<string>::iterator it = words.begin(); it != words.end(); ++it){
+    for(set<string>::const_iterator it = words.begin(); it != words.end(); ++it){
         /*  Aclaración:
             Para resolver este apartado nos hemos ayudado de la Inteligencia Artifical.
             Necesitábamos conseguir comparar el tamaño de una palabra (mediante size()),
@@ -82,7 +82,7 @@ vector<string> Dictionary::wordsOfLength(int length) const{
 int Dictionary::getOccurrences(const char c) const{
     int occurrences = 0;
 
-    for(set<string>::iterator it = words.begin(); it != words.end(); ++it){
+    for(set<string>::const_iterator it = words.begin(); it != words.end(); ++it){
         occurrences += count(it->begin(), it->end(), c);
     }
 

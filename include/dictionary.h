@@ -1,11 +1,10 @@
-#ifndef __DICTIONARY_H__
-#define __DICTIONARY_H__
+#ifndef DICTIONARY_H
+#define DICTIONARY_H
 
 #include <set>
 #include <string>
-#include <fstream>
-#include <vector>
-#include <utility>
+#include <iostream>
+#include <vector>  
 
 using namespace std;
 
